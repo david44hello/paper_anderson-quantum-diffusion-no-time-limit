@@ -6,7 +6,7 @@ We prove the dynamical estimates and the Kubo identity of the paper in Lean 4, f
 
 - **From (3.11) of Proposition 3.4(2) and the regularity of the free energy shells:** Theorem 1.1, its Laplace limit (4.4) and the conductivity bound (1.10).
 - **From (1.8) of Theorem 1.2(1):** the limit (1.9); Theorem 1.2(2); and the zero Drude weight (1.11), with (1.8) for every nonzero smooth band filter.
-- **With only the hypotheses of the printed statements:** the estimates in Lemmas 4.1 to 4.4, the cyclicity of the trace per unit volume, the Kubo identity, the existence and uniqueness of the current–current spectral measure, the displacement limit of Section 7, the positivity of the averaged mass, the bound (6.1), and the steps of Sections 2, 3 and 5 listed in the guide under "Proved with only the hypotheses of the printed statements".
+- **Without any of these inputs:** the estimates in Lemmas 4.2 and 4.4, Lemma 4.1 with the free mass written as the momentum integral of `|F(a(q))|²`, Lemma 4.3 for any `C¹` function with positive imaginary part in place of `r_free`, the cyclicity of the trace per unit volume, the Kubo identity, the existence and uniqueness of the current–current spectral measure, the displacement limit of Section 7, the positivity of the averaged mass, the bound (6.1), and the steps of Sections 2, 3 and 5 listed in the guide under "Proved without any of these inputs".
 - **Given a comparison of forms:** the finite-volume steps of Lemma 3.2(1) and (3.10).
 
 Every theorem uses only Lean's three standard axioms; there are no custom axioms.

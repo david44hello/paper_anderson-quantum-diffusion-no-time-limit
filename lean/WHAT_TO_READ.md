@@ -24,7 +24,7 @@ Every theorem uses only Lean's three standard axioms `propext`, `Classical.choic
 
 Inputs 2 and 3 are results of the paper itself. They rest on its multiscale construction (Proposition 2.1). Neither these two limits nor that construction is formalized here.
 
-## Proved with only the hypotheses of the printed statements
+## Proved without any of these inputs
 
 - Section 1.1: the formula, norm and self-adjointness of `H`; the unitary group; the resolvent as a two-sided inverse; `v_l = i[H, X_l]`; the column at the origin of `f(H₀)` as a momentum integral of `f(a(q))`; the existence and uniqueness of the current–current spectral measure, and the conductivity as its double Lorentzian average.
 - Section 2: the stage choice (2.1), the scale ratios, the decay of the series in Lemma 2.2, the identity (2.10), the bounds (2.11) with explicit constants, and the finite Cauchy–Schwarz inequality used from (2.12) to (2.13).
