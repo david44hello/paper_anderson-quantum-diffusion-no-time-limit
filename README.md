@@ -1,11 +1,11 @@
 # Quantum Waves Spread Like Heat in Weakly Disordered Crystals, with No Time Limit
 
 **Author:** Dave Goel ([ORCID: 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))
-**Version:** `v3` (2026-12-23, 01:30 UTC). First version 2026-12-17, 21:08 UTC.
-**Preprint:** [Zenodo (`v3`)](https://doi.org/10.5281/zenodo.25548471) · [latest version (Zenodo)](https://doi.org/10.5281/zenodo.25345194) · [Hexagon 2612.03662](https://hexagonmath.org/2612.03662) · [MathPreprints FKWZQ.YPNIP](https://mathpreprints.org/FKWZQ.YPNIP)
-**GitHub release tag:** [`v3`](https://github.com/david44hello/paper_anderson-quantum-diffusion-no-time-limit/tree/v3)
+**Version:** `v4` (2026-12-23, 02:05 UTC). First version 2026-12-17, 21:08 UTC.
+**Preprint:** [Zenodo (`v4`)](https://doi.org/10.5281/zenodo.25549029) · [latest version (Zenodo)](https://doi.org/10.5281/zenodo.25345194) · [Hexagon 2612.03662](https://hexagonmath.org/2612.03662) · [MathPreprints FKWZQ.YPNIP](https://mathpreprints.org/FKWZQ.YPNIP)
+**GitHub release tag:** [`v4`](https://github.com/david44hello/paper_anderson-quantum-diffusion-no-time-limit/tree/v4)
 
-[Read the `v3` paper](paper/anderson_quantum_diffusion_no_time_limit_v3.pdf) · [`v3` LaTeX source](paper/anderson_quantum_diffusion_no_time_limit_v3.tex)
+[Read the `v4` paper](paper/anderson_quantum_diffusion_no_time_limit_v4.pdf) · [`v4` LaTeX source](paper/anderson_quantum_diffusion_no_time_limit_v4.tex)
 
 ## Abstract
 
@@ -17,12 +17,12 @@ Lean 4 source: https://github.com/david44hello/paper_anderson-quantum-diffusion-
 
 ## Contents
 
-- `paper/anderson_quantum_diffusion_no_time_limit_v3.pdf` — the paper, version `v3` (31 pages; MD5 `26d5ef97f401036e61e10fce751a9e2a`)
-- `paper/anderson_quantum_diffusion_no_time_limit_v3.tex` — LaTeX source, one file (MD5 `9d3dd3b98173c226295c8721fdf47675`)
-- `lean/` — Lean 4 (`v4.35.0`, Mathlib `v4.35.0`) formalization, with the Lean files of `v1`; see [`lean/README.md`](lean/README.md) and [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv). The column `paper_lines` of `CLAIM_MAP.tsv` counts lines of the [`v1` LaTeX source](https://github.com/david44hello/paper_anderson-quantum-diffusion-no-time-limit/blob/v1/paper/anderson_quantum_diffusion_no_time_limit.tex). The theorem, equation and section numbers there are the same in `v3`.
+- `paper/anderson_quantum_diffusion_no_time_limit_v4.pdf` — the paper, version `v4` (31 pages; MD5 `2ca189f6222ec73597407069125b0ba8`)
+- `paper/anderson_quantum_diffusion_no_time_limit_v4.tex` — LaTeX source, one file (MD5 `33f05ce9148b9036b0243533853b852f`)
+- `lean/` — Lean 4 (`v4.35.0`, Mathlib `v4.35.0`) formalization, with the Lean files of `v1`; see [`lean/README.md`](lean/README.md) and [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv). The column `paper_lines` of `CLAIM_MAP.tsv` counts lines of the [`v1` LaTeX source](https://github.com/david44hello/paper_anderson-quantum-diffusion-no-time-limit/blob/v1/paper/anderson_quantum_diffusion_no_time_limit.tex). The theorem, equation and section numbers there are the same in `v4`.
 - `comparator/` — `lake comparator` challenge, unchanged from `v1`; see [`comparator/README.md`](comparator/README.md)
 - `CITATION.cff` — citation metadata
-- `SHA256SUMS` — checksums of the `v3` release files
+- `SHA256SUMS` — checksums of the `v4` release files
 
 ## How to Verify
 
