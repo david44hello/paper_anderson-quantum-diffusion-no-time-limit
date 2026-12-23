@@ -1,0 +1,59 @@
+Copyright (C) Dave Goel 2026--now.
+
+This product includes files of four public Lean libraries. All of them are
+licensed under the Apache License, Version 2.0 (LICENSE). The notices in the
+files are kept. lean/THIRD_PARTY.md describes the changes.
+
+1. "Theorem III - A Diffusive Shell at Every Late Time", Lean archive of
+   "What Does It Mean for a Quantum Particle to Escape?" by Bruce A. Bassett
+   (https://github.com/bruc314/quantum-escape), commit
+   99604e11704ee68f455920656a2adb4712557007, file quantum-escape-III-public.zip.
+   Copyright (c) 2026 Bruce A. Bassett for original contributions.
+   - lean/QuantumEscape/: 140 files of that archive, 138 of them changed.
+     The files EveryDamping_v001, H1Reference_v001, IVCosine_v001,
+     IVInstances_v001 and UnitRatio_v001 in this folder were written for this
+     product.
+   The notice of the archive says: "Contains modified Lean sources from Yao Xu's
+   AndersonAC and OpenAI math, both under Apache-2.0."
+
+2. anderson-ac-lean4 by Yao Xu (https://github.com/cadamcat/anderson-ac-lean4),
+   commit 27247591f6ccabad193e530c2babcffe4fc7fd96.
+   - lean/AndersonAC/: 852 files of that library, 847 of them changed, first
+     by Bruce A. Bassett (696 files, in the archive of item 1) and then for
+     this product. The file Ratio.lean in this folder was written for this
+     product.
+   That library contains files from other sources:
+   - LeanPool (https://github.com/LeanPool/lean-pool), commit
+     e41941e04db5ee7cce773e64203765566b04a416: six files in
+     lean/AndersonAC/Spectral/. Copyright (c) 2026 Kitware, Inc.
+     Author: Jon Crall.
+   - Spectra (https://github.com/adambornemann-glitch/Spectra), commit
+     8dbaaf6728d1342ae16acf79fd7eef7c59b37e63, by way of LeanPool:
+     lean/AndersonAC/Spectral/ProjValMeasure/Basic.lean, which is one of the six
+     files. Copyright (c) 2026 Spectra Formalization Project.
+     Author: Adam Bornemann.
+   - Tau Ceti (https://github.com/TauCetiProject/TauCeti), commit
+     1892f4f4d83ca0f67f88a6add28b2cea82747f32:
+     lean/AndersonAC/BoundaryFinite/Nevanlinna.lean. Copyright (c) 2026 The Tau
+     Ceti contributors.
+   - openai/math: one proof in lean/AndersonAC/S3/PolarIntegration.lean, adapted
+     from OAI/Probability/Perceptron/Variational/NormSquareBand.lean.
+
+3. openai/math (https://github.com/openai/math), commit
+   adc7f1241b42e322a6451854ab7e4b4c146bf78a.
+   - lean/OAI/MathematicalPhysics/Anderson/Certificates.lean, as changed by
+     Bruce A. Bassett in the archive of item 1.
+
+4. differential-geometry (https://github.com/qinz1yang/differential-geometry),
+   version 1.0.0, commit 260d78bde1734eea2c25ed8b015c254d680f481f.
+   Copyright 2026 The DifferentialGeometry contributors. The library names as its
+   authors Yuan Liao, Ziyang Qin, Jui-Hui Chung, Ayush Khaitan, Zhengyang Zhang,
+   Hongzhou Lin, Zijian Zhang, Ligeng Zhu, Peng Lu and Bennett Chow.
+   - lean/DifferentialGeometry/: 44 files of that library, 20 of them
+     changed. 31 of the files have the line "Copyright (c) 2026 Zhengyang
+     Zhang".
+   Two of these files derive from Tau Ceti
+   (https://github.com/TauCetiProject/TauCeti), commit
+   3358033ba2fd35f321356dceaf2372a0fd6c0bfd: Analysis/Calculus/Sard.lean and
+   External/TauCeti/Analysis/Calculus/Sard/EqualDimension.lean.
+   Copyright (c) 2026 Joseph Tooby-Smith.
