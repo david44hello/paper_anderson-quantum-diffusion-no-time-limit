@@ -1,66 +1,85 @@
-paper_claim	paper_lines	lean_declaration	scope_class	scope_notes
-Theorem 1.1: quenched quantum diffusion, the limit (1.6), and convergence in probability	111-127, 673-739	AndersonDiffusion.thm_1_1	PROVED GIVEN Proposition 3.4(2) (the limit (3.11)) and the regularity of the free energy shells	Infinite-volume model as printed, every sequence with T_n lambda_n^2 -> infinity and no upper restriction on T_n; bounded continuous real tests, with convergence in probability for each test. The statement includes that the limit law and, for large n and every disorder, the quenched law are probability measures. Inputs: PhysicalRowLimit and ShellRegularity (Defs/Inputs.lean).
-Theorem 1.2(1), the limit (1.8): diffusive quantiles of the Abel averages	144-151, 846-893		not formalized	Rests on the multiscale construction (Propositions 2.1 and 5.4). It is the hypothesis of the rows for (1.9), Theorem 1.2(2) and the zero Drude weight.
-Theorem 1.2(1), the limit (1.9): diffusive quantiles of the Cesaro averages	144-151, 887-892	AndersonDiffusion.thm_1_2_1_cesaro	PROVED GIVEN the limit (1.8) of Theorem 1.2(1)	Input: AbelQuantiles (Defs/Laws.lean).
-Theorem 1.2(2): deterministic-time tightness, positive diffusive fraction, linear lower bound for the second moment	152-161, 895-957	AndersonDiffusion.thm_1_2_2	PROVED GIVEN the limit (1.8) of Theorem 1.2(1)	Input: AbelQuantiles (Defs/Laws.lean) at the given disorder strength. The second moment is a sum in [0, infinity]; no finite upper bound is claimed.
-Theorem 1.2(3), the bound (1.10): positive Kubo-Greenwood conductivity	162-165, 961-996	AndersonDiffusion.thm_1_2_3_conductivity	PROVED GIVEN Proposition 3.4(2) (the limit (3.11)) and the regularity of the free energy shells	One constant c > 0 and one threshold for all directions; for each disorder strength the bound holds uniformly in E in I_d for all small eta. Inputs: PhysicalRowLimit and ShellRegularity (Defs/Inputs.lean).
-Theorem 1.2(3), equation (1.11): zero Drude weight on I_d	166-169, 998-1017	AndersonDiffusion.thm_1_2_3_drude	PROVED GIVEN the limit (1.8) of Theorem 1.2(1) for every nonzero smooth band filter	Input: AbelQuantiles for every nonzero filter in C_c^infinity(I_d). For the measure characterized by IsCurrentMeasure, whose existence and uniqueness is a separate row.
-Equation (1.1): the Anderson Hamiltonian	73-80	AndersonDiffusion.eq_1_1_hamiltonian	PROVED	The definition agrees with the printed formula at every site.
-Section 1.1: H is bounded and self-adjoint	73-83	AndersonDiffusion.hamiltonian_selfAdjoint	PROVED	Norm at most 2d + |lambda|.
-Section 1.1: the unitary Schrodinger evolution	104	AndersonDiffusion.evolution_group	PROVED	Unitary group with derivative -iHU_t.
-Section 1.1: the resolvent G(z), Im z > 0	104	AndersonDiffusion.resolvent_inverse	PROVED	Two-sided inverse of H - z with norm at most 1/Im z.
-Section 1.1: the bounded velocity operator v_l = i[H, X_l]	133	AndersonDiffusion.velocity_commutator	PROVED	On vectors psi with x_l psi(x) square summable.
-Section 1.1: H_0 is the multiplication by a(q)	79-83	AndersonDiffusion.free_spectral	PROVED	The column at the origin of f(H_0), for every continuous f.
-Section 1.1: the current-current spectral measure	138	AndersonDiffusion.current_measure_existsUnique	PROVED	Exactly one measure on the plane has the defining identities; it is finite.
-Section 1.1: sigma as a double Lorentzian average of the current-current spectral measure	133-142	AndersonDiffusion.conductivity_lorentzian	PROVED	For every measure with the defining identities.
-Equation (2.1): the choice of the stage m	202-207	AndersonDiffusion.eq_2_1_schedule	PROVED	
-Proposition 2.1: the continuous-eta multiscale certificate	209-270		not formalized	Adapts the multiscale construction of the cited preprint on absolutely continuous spectrum; not formalized here.
-Proposition 2.1, proof: the scale ratios lie in [1/4, 7/16] and [1/4, 4/7]	253-261	AndersonDiffusion.sweep_ratios	PROVED	
-Lemma 2.2: first-exposure spectral averaging	276-290		not formalized	Rests on the histories of the multiscale construction.
-Lemma 2.2, last step: the bound epsilon_* decays faster than every power of lambda	288-290	AndersonDiffusion.lemma_2_2_series_decay	PROVED	The series converges, and it is smaller than every power of lambda.
-Equation (2.10): the resolvent identity for f_zeta	298-301	AndersonDiffusion.eq_2_10	PROVED	Hermitian matrices of any finite size.
-Equation (2.11): the Hilbert-Schmidt and rank bounds for f_zeta	302-307	AndersonDiffusion.eq_2_11	PROVED	Explicit constants (|zeta|/Im zeta)^4 and (2/Im zeta)^2.
-Proposition 2.3: the joint-limit transfer (2.12), (2.13)	309-353		not formalized	Rests on Proposition 2.1 and Lemma 2.2.
-Proposition 2.3, last step: from (2.12) to (2.13)	352	AndersonDiffusion.eq_2_13_step	PROVED	The finite entrywise Cauchy-Schwarz inequality.
-Equation (3.1): the symbol of F_0 is real, even, bounded by one, and equal to one at k = 0	364-369	AndersonDiffusion.eq_3_1_symbol	PROVED	For every solution of the fixed-point equation with positive imaginary part.
-Lemma 3.1: uniform self-energy convergence	371-382		not formalized	Rests on Proposition 2.1.
-Lemma 3.2(1): the telescoped comparison of the inverse forms	390-396, 413	AndersonDiffusion.lemma_3_2_1_recursion	PROVED GIVEN the affine recursion (2.5) and the diagonal bounds of Lemma 3.1	The affine recursion for the scalar values of the forms, with explicit products of the stage errors; the power of lambda in (3.4) is not part of the row.
-Lemma 3.2(2), equation (3.5): the inverse of the reference form is p^2 (1 - Q)	397-402, 415-422	AndersonDiffusion.lemma_3_2_2	PROVED	For every symmetric doubly stochastic F_0 whose neutral inverse X_0 exists; Q is symmetric and doubly stochastic.
-Lemma 3.2(3), equation (3.6): the eigenvalues m_tau	403-409, 415-422	AndersonDiffusion.lemma_3_2_3	PROVED	On every eigenvector of F_0 with a real eigenvalue in [-1, 1].
-Proposition 3.3: the Boltzmann-Drude asymptotics (3.7), (3.8)	427-478		not formalized	The coarea localization near the shell and the Poisson summation bound are not formalized. Three steps of the proof are the next rows.
-Proposition 3.3, proof: the second derivative of I at k = 0	456-461	AndersonDiffusion.prop_3_3_second_derivative	PROVED	For every spectral parameter with positive imaginary part; the constant factor t_0 is divided out.
-Proposition 3.3, proof: the two Lorentzian integrals	462	AndersonDiffusion.prop_3_3_lorentzian	PROVED	
-Proposition 3.3, last step: from the limit of (1 - F_0)/tau to (3.8)	470-477	AndersonDiffusion.eq_3_8_step	PROVED	The implication between the limits, for a fixed limit D >= 0.
-Equation (3.9): the row identity	482-485	AndersonDiffusion.eq_3_9	PROVED	Any finite active set and any unimodular vector; the rows are probability laws.
-Proposition 3.4(1), equation (3.10): the survivor plane-wave estimate	487-494, 505-524	AndersonDiffusion.prop_3_4_1	PROVED GIVEN the form comparison and the diagonal bound that Lemmas 3.1 and 3.2 supply	Finite estimate with explicit constants 64 and 8, for every symmetric doubly stochastic kernel with only constant fixed vectors, assuming the two-sided comparison with the Schur complement, the diagonal error bound and the Ward identity. The random event and its error rates are not part of the row.
-Proposition 3.4(2), the limit (3.11)	495-501, 526-546		not formalized	Rests on Propositions 2.1, 2.3 and 3.3. It is the hypothesis PhysicalRowLimit of Theorem 1.1, of its Laplace limit (4.4) and of the bound (1.10).
-Proposition 3.4(2), proof: the deterministic decay of the resolvent column	534-537	AndersonDiffusion.prop_3_4_2_decay	PROVED	On the infinite lattice, every disorder and every disorder strength.
-Lemma 4.1(1): the operator bound	559-577	AndersonDiffusion.lemma_4_1_1_operator	PROVED	
-Lemma 4.1(1): the mass bound	562-566	AndersonDiffusion.lemma_4_1_1_mass	PROVED	The free integral is written over momenta, as the integral of |F(a(q))|^2.
-Lemma 4.1(2): the commutator bound	567	AndersonDiffusion.lemma_4_1_2	PROVED	
-Lemma 4.2, equation (4.1): the Plancherel identity	579-584, 594	AndersonDiffusion.eq_4_1_plancherel	PROVED	Every vector and every bounded operator in place of the phase.
-Lemma 4.2, equation (4.2): the filter replacement	585-603	AndersonDiffusion.eq_4_2_filter_replacement	PROVED	Every multiplier of modulus at most one, so also the indicator functions used in Section 5.
-Lemma 4.3: the exact complex-energy alignment	605-619	AndersonDiffusion.lemma_4_3	PROVED	For every continuously differentiable boundary function with positive imaginary part.
-Lemma 4.4(1): shift invariance	628-631, 645-658	AndersonDiffusion.lemma_4_4_1	PROVED	
-Lemma 4.4(2): symmetry and subadditivity	632, 659	AndersonDiffusion.lemma_4_4_2	PROVED	
-Lemma 4.4(3): the averaging bound	633, 661	AndersonDiffusion.lemma_4_4_3	PROVED	
-Lemma 4.4(4): the increments of Z	634, 663	AndersonDiffusion.lemma_4_4_4	PROVED	
-Lemma 4.4(5), equation (4.3): the Laplace bound	635-641, 665-670	AndersonDiffusion.lemma_4_4_5	PROVED	
-Theorem 1.1, proof, Step 1, the limit (4.4): Laplace convergence	682-696	AndersonDiffusion.eq_4_4_laplace	PROVED GIVEN Proposition 3.4(2) (the limit (3.11)) and the regularity of the free energy shells	Inputs: PhysicalRowLimit and ShellRegularity (Defs/Inputs.lean).
-Theorem 1.1, proof, Step 3: the exponentials are dense in L^1	706-708	AndersonDiffusion.exponentials_dense	PROVED	The real span is dense in the real space L^1; complex functions follow by components.
-Theorem 1.1, proof, Step 4, the bound (4.5): truncation	720-724	AndersonDiffusion.eq_4_5_truncation	PROVED	Every probability measure on R^d.
-Lemma 5.1: bounded-range local terminal recovery	758-781		not formalized	Rests on Proposition 2.1.
-Lemma 5.2: the vanishing approximation error (5.3)	787-812		not formalized	Rests on Lemma 5.1 and the absolutely continuous spectrum of the cited preprint.
-Lemma 5.2, proof: the exact identity for Pi B Pi - Y_j	796-800	AndersonDiffusion.lemma_5_2_identity	PROVED	Finite matrices.
-Lemma 5.3: the far and near tails of the active matrix	816-844		not formalized	Rests on Proposition 2.1.
-Proposition 5.4: both fixed-disorder spatial tails (5.1)	743-752, 848-893		not formalized	Rests on Proposition 2.1 and Lemmas 5.1 to 5.3. Two steps of the proof are the next rows.
-Proposition 5.4, proof: f_i(Y_j) = L C L* and the equality in (5.7)	853-867	AndersonDiffusion.prop_5_4_damping	PROVED	Finite matrices; Im C = C* U C. The comparison inequalities in (5.7) are not part of the row.
-Proposition 5.4, proof: -D <= B <= D gives ||B||_HS <= ||D||_HS	870	AndersonDiffusion.prop_5_4_hs_comparison	PROVED	
-Proposition 5.4, proof, last step: the averaged mass m_lambda is positive	892	AndersonDiffusion.mass_positive	PROVED	For every nonzero filter in C_c^infinity(I_d) and every disorder strength, without the spectrum of the disordered operator.
-Equation (6.1)	902-912	AndersonDiffusion.eq_6_1	PROVED	An inequality for positive averaged mass, with the explicit constant in front of |k|^2.
-Section 7: cyclicity of the trace per unit volume	979	AndersonDiffusion.trace_cyclic	PROVED	Bounded covariant random operators with measurable matrix entries.
-Section 7, Step 1: the resolvent shift	975-978	AndersonDiffusion.resolvent_shift	PROVED	Every bounded operator in place of the phase.
-Section 7, Step 1: comparison of the two phase commutators	979-984	AndersonDiffusion.commutator_comparison	PROVED	
-Section 7, Step 1: the Kubo identity	985-995	AndersonDiffusion.kubo_identity	PROVED	Includes the summability of x_l^2 |G_{x0}|^2 for every disorder.
-Section 7, Step 2: the fourth-moment bound	1007-1010	AndersonDiffusion.fourth_moment	PROVED	Uniform over the disorder.
-Section 7, Step 2: the displacement limit obtained from (7.2)	999-1005	AndersonDiffusion.eq_7_2_ballistic	PROVED	For every measure with the defining identities of the current-current spectral measure.
+paper_claim	paper_section	lean_declaration	scope_class	scope_notes	comparator
+Theorem 1.1, the limit (1.6)	Section 1.1	AndersonDiffusion.theorem_1_1	PROVED	For d >= 3, every epsilon_0 in (0, 1/100), every nonzero filter (smooth, with compact support in the open band), lambda_n > 0 with lambda_n -> 0, real times with T_n lambda_n^2 -> infinity, and bounded continuous real f. It also says that the limit is a probability law, that the random integrals are measurable, and that for all large n the position law is a probability law for every disorder.	yes
+Theorem 1.1, in particular: weak convergence in probability	Section 1.1	AndersonDiffusion.theorem_1_1	PROVED	Under the same conditions, for each bounded continuous real f the integrals converge in probability.	yes
+Theorem 1.2(1), the limit (1.8) for the Abel averages	Section 1.1	AndersonDiffusion.theorem_1_2_corollary_6_1	PROVED	For d >= 3 and every epsilon_0 in (0, 1/100) there is one threshold lambda_* > 0 for all nonzero filters and for all parts of Theorem 1.2 and Corollary 6.1, and all of them hold for 0 < lambda < lambda_*. The averaged position laws are probability laws, the Abel average for eta > 0 and the Cesaro average for T > 0.	yes
+Theorem 1.2(1), the limit (1.9) for the Cesaro averages	Section 1.1	AndersonDiffusion.theorem_1_2_corollary_6_1	PROVED		yes
+Theorem 1.2(1), first sentence: every fixed quantile strictly between 0 and 1 is of order sqrt(T)	Section 1.1	AndersonDiffusion.theorem_1_2_1_quantiles; AndersonDiffusion.IsLaw.exists_quantile	PROVED	For small lambda > 0 and every nonzero filter. Quantiles of the Euclidean distance, for the Abel average with eta = 1/T and for the Cesaro average. For each level all quantiles lie between a sqrt(T) and sqrt(T)/a for all large T. The second theorem says that quantiles exist.	
+Theorem 1.2(2), tightness at fixed times	Section 1.1	AndersonDiffusion.theorem_1_2_corollary_6_1	PROVED	Distances in the maximum norm, as in print.	yes
+Theorem 1.2(2), a positive fraction at distances of order sqrt(T), and the linear lower bound for the second moment	Section 1.1	AndersonDiffusion.theorem_1_2_corollary_6_1	PROVED	Distances in the maximum norm, the second moment with the Euclidean norm, both for all large T. The second moment is a sum in [0, infinity], and no finite upper bound is claimed.	yes
+Theorem 1.2(3), the bound (1.10) for the conductivity	Section 1.1	AndersonDiffusion.theorem_1_2_corollary_6_1	PROVED	The constant c and the threshold depend only on d and epsilon_0. For each lambda in (0, lambda_*) the bound holds for all small eta > 0, on the whole band at once.	yes
+Theorem 1.2(3), the zero Drude weight (1.11)	Section 1.1	AndersonDiffusion.theorem_1_2_corollary_6_1	PROVED	The theorem also says that exactly one finite measure has the defining identities of the current-current spectral measure.	yes
+Corollary 6.1, the linear lower bound for a particle that starts at the origin	Section 6	AndersonDiffusion.theorem_1_2_corollary_6_1	PROVED	For the average over the disorder. It is deduced from Bassett's Theorem III, which is proved in this package. The paper deduces it from its own Theorem 1.2(2).	yes
+Equation (1.1), the Anderson Hamiltonian	Section 1.1	AndersonDiffusion.eq_1_1_hamiltonian	PROVED	The definition agrees with the printed formula at every site.	
+H is bounded and self-adjoint	Section 1.1	AndersonDiffusion.hamiltonian_selfAdjoint	PROVED	The norm is at most 2d + |lambda|.	
+The unitary evolution U_t	Section 1.1	AndersonDiffusion.evolution_group	PROVED	A unitary group with the derivative -iHU_t.	
+The resolvent G(z), Im z > 0	Section 1.1	AndersonDiffusion.resolvent_inverse	PROVED	The two-sided inverse of H - z, with norm at most 1/Im z.	
+The velocity operator v_l = i[H, X_l]	Section 1.1	AndersonDiffusion.velocity_commutator	PROVED	For vectors psi for which x_l psi(x) is square summable.	
+H_0 is the multiplication by a(q)	Section 1.1	AndersonDiffusion.free_spectral	PROVED	For the column at the origin of f(H_0), for every continuous f.	
+The free energy shells near the band: r_free, rho_0 and D_0	Section 1.1	AndersonDiffusion.Shells.shell_regularity	OTHER FORM	On an open set that contains the closed band, r_free is the boundary value of the free resolvent and is continuous, its imaginary part is pi rho_0 > 0, and D_0 is continuous and positive. The paper says smooth in place of continuous. That S_E is a smooth hypersurface has no statement of its own.	
+The current-current spectral measure	Section 1.1	AndersonDiffusion.current_measure_existsUnique	PROVED	It exists and is unique for every lambda. The identities use continuous functions with compact support in place of indicator functions. The measure of the paper has these identities too, so by the uniqueness it is the same.	
+The integral formula for sigma over the current-current spectral measure	Section 1.1	AndersonDiffusion.conductivity_lorentzian	PROVED		
+After Theorem 1.1: a bound that is uniform for small lambda and T >= M lambda^(-2)	Section 1.1	AndersonDiffusion.theorem_1_1_uniform	PROVED	For each nonzero filter F, each bounded continuous real f and each epsilon > 0. Deduced from Theorem 1.1, by contradiction with a sequence.	
+D_0(-6+s) = 8 pi sqrt(s) (1 + O(s)) for d = 3	Section 1.1		NOT FORMALIZED	An example. No proof uses it.	
+After Theorem 1.2: the mean-square displacement of the packet is o(T^2)	Section 1.1	AndersonDiffusion.remark_1_2_no_ballistic	PROVED	For small lambda > 0 and every filter. The theorem also says that the sums over the sites and the expectations exist for every T > 0. The sum over the coordinate directions stands outside of the expectation, and the constant factor 1/m_lambda is left out.	
+Equation (2.1), the choice of m	Section 2	AndersonDiffusion.eq_2_1_schedule	PROVED		
+Proposition 2.1, the construction for every eta	Section 2	IV.exact_every_damping; IV.every_eta	OTHER FORM	For small lambda, energies in the open band and every eta in (0, lambda^2/9], with m >= n_0 + 1. The statement collects what the later proofs use, in the terms of the borrowed libraries. The share of the terminal sites is bounded in the mean and not for every run, and the bound for the failure probability has another form.	
+Proposition 2.1, proof: the scale ratios	Section 2	AndersonDiffusion.sweep_ratios	PROVED		
+Lemma 2.2, the spectral weight of the terminal sites	Section 2	IV.exact_every_damping	OTHER FORM	For energies in the open band, for the Poisson kernels in place of every nonnegative function h, and with the bound eps lambda^r for every power r and all small lambda.	
+Lemma 2.2, last step: epsilon_* decays faster than every power of lambda	Section 2	AndersonDiffusion.lemma_2_2_series_decay	PROVED		
+Equation (2.10), the resolvent identity for f_zeta	Section 2	AndersonDiffusion.eq_2_10	PROVED	For Im zeta > 0 and Hermitian matrices of any finite size.	
+Equation (2.11), the Hilbert-Schmidt and rank bounds for f_zeta	Section 2	AndersonDiffusion.eq_2_11	PROVED	For Im zeta > 0 and Hermitian matrices, with explicit constants.	
+Proposition 2.3, the comparison with the true resolvent	Section 2	AndersonDiffusion.Walk.transfer_matrix	OTHER FORM	For one Hermitian matrix that does not have the eigenvalue E, any set of active sites, and dampings with imaginary part at least p > 0 and absolute value at most P. The constant depends only on p and P. The error is bounded by the spectral weight of the other sites and by the change of the damping. Eigenvalues near E are not removed. The mean over the disorder is taken in later steps.	
+Proposition 2.3, last step: from (2.12) to (2.13)	Section 2	AndersonDiffusion.eq_2_13_step	PROVED	The Cauchy-Schwarz inequality for the entries of finite matrices.	
+Equation (3.1), the symbol of F_0	Section 3	AndersonDiffusion.eq_3_1_symbol	PROVED	If t_0 > 0, Im r > 0 and r is the average of the propagator over the momentum grid: real, even, at most one in absolute value, and one at k = 0.	
+Lemma 3.1, the self-energy	Section 3	IV.exact_every_damping; AndersonDiffusion.Walk.grid_average_limit	OTHER FORM	For small lambda and energies in the open band the first theorem has the bounds for r_i and q_i with powers of the first damping scale. The second has the limit r_init -> r_free without the printed rate, for tori of side at least t_0^(-10) and for r_init with Im r_init >= c > 0 and |r_init| <= C. There the boundary value is a hypothesis, which is proved in the folder Shells.	
+Lemma 3.2(1), the comparison (3.4) of the inverse forms	Section 3	IV.exact_every_damping	OTHER FORM	For small lambda and energies in the open band. One part of the statement on the construction, with the error B t_0^(0.10 delta), where t_0 = lambda^2/3 + eta.	
+Lemma 3.2(1), proof: the recursion	Section 3	AndersonDiffusion.lemma_3_2_1_recursion	PROVED	For the values of the forms, with the product of the errors of the stages.	
+Lemma 3.2(2), equation (3.5)	Section 3	AndersonDiffusion.lemma_3_2_2	PROVED	For p > 0, 0 < tau <= 1 and every symmetric doubly stochastic F_0 for which I - F_0 has an inverse on neutral charges.	
+Lemma 3.2(3), equation (3.6)	Section 3	AndersonDiffusion.lemma_3_2_3	PROVED	For 0 < tau <= 1 and every eigenvector of F_0 with an eigenvalue in [-1, 1].	
+Proposition 3.3, the asymptotics (3.7)	Section 3	AndersonDiffusion.Walk.symbol_quadratic	OTHER FORM	The error is eps |k|^2/t_0^2 for every eps > 0, all small t_0 and |k|/t_0, tori of side at least t_0^(-10), and r with Im r >= c > 0 and |r| <= C, without the printed powers. The density of the squared velocity is a hypothesis, which is proved in the folder Shells.	
+Proposition 3.3, the limit (3.8)	Section 3	AndersonDiffusion.Walk.walk_limit	OTHER FORM	Uniform in the energy and in the size of the torus, for tori of side at least eta^(-10) and for r with Im r >= c > 0 and |r| <= C. The densities and the boundary value of the free resolvent are hypotheses, which are proved in the folder Shells.	
+Proposition 3.3, proof: the second derivative of I at k = 0	Section 3	AndersonDiffusion.prop_3_3_second_derivative	PROVED	The factor t_0 is divided out.	
+Proposition 3.3, proof: the two Lorentzian integrals	Section 3	AndersonDiffusion.prop_3_3_lorentzian	PROVED		
+Proposition 3.3, proof: from the limit of (1 - F_0)/tau to (3.8)	Section 3	AndersonDiffusion.eq_3_8_step	PROVED		
+Equation (3.9), the row identity	Section 3	AndersonDiffusion.eq_3_9	PROVED	For any finite set of active sites.	
+Proposition 3.4(1), the estimate (3.10)	Section 3	AndersonDiffusion.Walk.row_from_forms; AndersonDiffusion.prop_3_4_1	OTHER FORM	For one choice of the active matrix, with explicit constants. The comparison of the forms and the bounds for the diagonal are hypotheses. The construction supplies them.	
+Proposition 3.4(2), the limit (3.11)	Section 3	AndersonDiffusion.Walk.row_limit_of_damped; AndersonDiffusion.Bridge.damped_walk	OTHER FORM	For energies in the open band. The first theorem takes the output of the construction as a hypothesis, the second proves it.	
+Proposition 3.4(2), proof: the decay of the resolvent	Section 3	AndersonDiffusion.prop_3_4_2_decay	PROVED	On the infinite lattice, for every disorder.	
+Lemma 4.1(1), the operator bound	Section 4	AndersonDiffusion.lemma_4_1_1_operator	PROVED		
+Lemma 4.1(1), the bound for the mass	Section 4	AndersonDiffusion.lemma_4_1_1_mass	OTHER FORM	The free mass is written as the integral of |F(a(q))|^2 over the momenta.	
+Lemma 4.1(2), the commutator bound	Section 4	AndersonDiffusion.lemma_4_1_2	PROVED		
+Lemma 4.2, equation (4.1)	Section 4	AndersonDiffusion.eq_4_1_plancherel	PROVED	For eta > 0, every vector, and every bounded operator in place of W_k.	
+Lemma 4.2, equation (4.2)	Section 4	AndersonDiffusion.eq_4_2_filter_replacement	PROVED	For eta > 0, 0 < lambda <= 1 and every multiplier of absolute value at most one, so also for the indicator functions of Section 5.	
+Lemma 4.3, the change of the complex energy	Section 4	AndersonDiffusion.lemma_4_3; AndersonDiffusion.Shells.align_energy	OTHER FORM	The first theorem is the lemma for any continuously differentiable function with positive imaginary part in place of r_free. The library proves only that r_free is continuous, so the proof of Theorem 1.1 uses the second theorem, which has existence without uniqueness.	
+Lemma 4.4(1), shift invariance	Section 4	AndersonDiffusion.lemma_4_4_1	PROVED		
+Lemma 4.4(2), symmetry and subadditivity	Section 4	AndersonDiffusion.lemma_4_4_2	PROVED		
+Lemma 4.4(3), the averaging bound	Section 4	AndersonDiffusion.lemma_4_4_3	PROVED		
+Lemma 4.4(4), the change of Z in time	Section 4	AndersonDiffusion.lemma_4_4_4	PROVED		
+Lemma 4.4(5), equation (4.3)	Section 4	AndersonDiffusion.lemma_4_4_5	PROVED		
+Proof of Theorem 1.1, the limit (4.4)	Section 4	AndersonDiffusion.eq_4_4_laplace	OTHER FORM	The regularity of the energy shells and the limit (3.11) are hypotheses. Both are proved, see their rows.	
+Proof of Theorem 1.1, the exponentials are dense in L^1	Section 4	AndersonDiffusion.exponentials_dense	PROVED	For real functions and real coefficients.	
+Proof of Theorem 1.1, the bound (4.5)	Section 4	AndersonDiffusion.eq_4_5_truncation	PROVED	For every probability measure on R^d.	
+Lemma 5.1, recovery of the terminal sites	Section 5	AndersonDiffusion.Fixed.local_recovery; AndersonDiffusion.Fixed.kept_of_run	OTHER FORM	The first theorem is the recovery for one potential. The second finds the recovered sites in each completed run outside a null set, if the torus is large. That few sites are left out is shown by a small probability and not by a bound for the rank.	
+Lemma 5.2, the approximation error (5.3)	Section 5	AndersonDiffusion.Fixed.recovery_approx; AndersonDiffusion.Fixed.excess_energy	OTHER FORM	The limit (5.3) has no statement of its own. The first theorem compares the matrix on the kept sites with L B_A L*, the second is the uniform integrability of Im G. It assumes absolutely continuous spectrum, which band_ac proves.	
+Lemma 5.2, proof: the identity for Pi B Pi - Y_j	Section 5	AndersonDiffusion.lemma_5_2_identity	PROVED		
+Lemma 5.3, the far and the near tail of the active matrix	Section 5	IV.active_tails	OTHER FORM	For small lambda, energies in the open band and the dampings eta = u/4^m with m >= 4 n_0, almost surely on the good event. The far tail is stated for each coordinate direction. The statement also has the facts of the construction for the same run.	
+Proposition 5.4, the limit (5.1)	Section 5	AndersonDiffusion.Fixed.energy_mean	OTHER FORM	For small lambda, for the values eta = u/4^m, and for every compact interval in the band.	
+Proposition 5.4, the step from (5.1) to (1.8)	Section 5	AndersonDiffusion.Fixed.abel_quantiles; AndersonDiffusion.Fixed.abel_scale	PROVED	The second theorem goes from eta = u/4^m to every small eta: at a rate between s and 4s the Abel average is at most four times the one at the rate s.	
+Proposition 5.4, the step from (1.8) to (1.9)	Section 5	AndersonDiffusion.thm_1_2_1_cesaro	PROVED	The limit (1.8) is a hypothesis, as in this step of the paper.	
+Proposition 5.4, proof: f_i(Y_j) and the equality in (5.7)	Section 5	AndersonDiffusion.prop_5_4_damping	PROVED	The inequalities in (5.7) are not a part of this theorem.	
+Proposition 5.4, proof: the comparison of Hilbert-Schmidt norms	Section 5	AndersonDiffusion.prop_5_4_hs_comparison	PROVED		
+Proposition 5.4, proof: the averaged mass m_lambda is positive	Section 5	AndersonDiffusion.mass_positive	PROVED	For every disorder strength and every nonzero filter.	
+Equation (6.1)	Section 6	AndersonDiffusion.eq_6_1	PROVED	With the explicit constant in front of |k|^2.	
+Section 6, the step from (1.8) to Theorem 1.2(2)	Section 6	AndersonDiffusion.thm_1_2_2	PROVED	The limit (1.8) is a hypothesis, as in this step of the paper.	
+Section 7, the trace per unit volume is cyclic	Section 7	AndersonDiffusion.trace_cyclic	PROVED	For bounded covariant random operators with measurable entries.	
+Section 7, the shift of the resolvent from z_0 to z	Section 7	AndersonDiffusion.resolvent_shift	PROVED	For Im z > 0, Im z_0 > 0 and every bounded operator in place of W_k.	
+Section 7, the comparison of the two commutators	Section 7	AndersonDiffusion.commutator_comparison	PROVED		
+Section 7, the Kubo identity	Section 7	AndersonDiffusion.kubo_identity	PROVED		
+Section 7, the fourth moment	Section 7	AndersonDiffusion.fourth_moment	PROVED	For every disorder, with one constant.	
+Section 7, the limit after (7.2) for the second moment of the packet	Section 7	AndersonDiffusion.eq_7_2_ballistic	PROVED		
+Section 7, the step from (1.8) to the zero Drude weight (1.11)	Section 7	AndersonDiffusion.thm_1_2_3_drude	PROVED	The limit (1.8) for every nonzero filter is a hypothesis, as in this step of the paper.	
+Absolutely continuous spectrum in the band (Theorem 1.1 of the preprint of September 2026), cited in Section 1	Sections 1 and 5	AndersonDiffusion.Bridge.band_ac; AndersonAC.Blueprint.paperTheorem_blueprint	PROVED	For small lambda and almost every potential. The second theorem is the result of the cited preprint, proved in Yao Xu's library. The first has it for every epsilon_0 in (0, 1/100).	
+A positive fraction at distances of order sqrt(T)/lambda (Bassett 2026, Theorem III), cited in Section 1.2	Section 1.2	IV.Time.Limit.exact_theorem_IV	PROVED	For small lambda and T >= 41 lambda^(-8), averaged over the disorder. Proved in Bruce A. Bassett's library, where the internal number is IV. Corollary 6.1 is deduced from it.	
+The coarea formula, used in Appendix B	Appendix B	AndersonDiffusion.Shells.coarea_real; AndersonDiffusion.Shells.shell_disintegration	PROVED	For real functions on R^n, n >= 2, with a continuous derivative, and for the free energy on the momentum cell, d >= 2. Deduced from the general formula in the folder DifferentialGeometry.	
+Section 8: Conjectures 8.1 and 8.2, the remarks on them, Open Question 8.3 and the remark on the reflected band -I_d	Section 8		NOT FORMALIZED	The reflected band is outside of all theorems of this package.	
+Tables 1 and 2, Figures 1 and 2, the comparison with earlier work, Remark 1.3	Section 1		NOT FORMALIZED	Summaries and pictures.	

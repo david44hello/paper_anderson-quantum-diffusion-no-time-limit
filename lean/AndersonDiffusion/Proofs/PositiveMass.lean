@@ -6,11 +6,12 @@ public import AndersonDiffusion.Proofs.Convergence
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 
 /-!
-# Positivity of the averaged mass for arbitrary disorder strength
+# The averaged mass is positive
 
-The zero environment has positive mass in every neighbourhood for the
-product topology. Continuity of the filtered state there reduces the
-claim to a free momentum in the interior of the momentum cell.
+`m = 𝔼‖F(H)e₀‖² > 0` for every nonzero filter in the band and every disorder strength. This is the
+last remark in the proof of Proposition 5.4. If the potential is zero, the mass is positive, since
+the band lies inside the free spectrum. By continuity it is positive for all potentials that are
+small on a finite box, and these have positive probability.
 -/
 
 @[expose] public section
@@ -105,8 +106,8 @@ theorem free_pos (hd : 3 ≤ d) {e₂ : ℝ} (he : e₂ ∈ Ioo (0:ℝ) (1/100))
 
 end PositiveMass
 
-/-- The mass is positive for each nonzero filter supported in the band,
-even at a fixed coupling of arbitrary size. -/
+/-- The averaged mass is positive for every nonzero filter in the band and every disorder
+strength. -/
 theorem mass_positive_proof (hd : 3 ≤ d) (e₂ : ℝ) (he : e₂ ∈ Set.Ioo (0:ℝ) (1/100))
     (g : ℝ) (F : ℝ → ℂ) (hF : IsFilter d e₂ F) (hF0 : F ≠ 0) :
     0 < avgMass d g F := by

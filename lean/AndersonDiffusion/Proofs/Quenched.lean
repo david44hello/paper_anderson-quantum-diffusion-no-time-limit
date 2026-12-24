@@ -4,7 +4,13 @@ module
 public import AndersonDiffusion.Proofs.FixedTime
 public import AndersonDiffusion.Proofs.LawTransfer
 
-/-! # Quenched weak convergence at deterministic times -/
+/-!
+# Theorem 1.1, with the regularity of the energy shells and the limit (3.11) as hypotheses
+
+The four steps of the proof in Section 4.3 are put together: the Laplace limit (4.4), the
+equicontinuity in time, the limit at a fixed time and the convergence of the laws. `theorem_1_1` in
+`Paper.Main` has neither of the two hypotheses.
+-/
 
 @[expose] public section
 

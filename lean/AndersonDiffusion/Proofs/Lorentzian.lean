@@ -10,9 +10,10 @@ public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 /-!
 # The conductivity as a Lorentzian integral of the current--current spectral measure
 
-`Im G(E + iη) = L(H)` with the Lorentzian `L(u) = η/((u - E)² + η²)`. The Lorentzian is cut off far
-outside the spectrum of `H`, which gives compactly supported test functions with the same value at
-`H`; the cutoff is then removed by dominated convergence, since the spectral measure is finite.
+This is the formula for `σ_{η,l}(E)` in Section 1.1. By `Im G(E + iη) = L(H)` with the Lorentzian
+`L(u) = η/((u - E)² + η²)` it is an integral of `L(a) L(b)`. The Lorentzian is cut off far outside
+the spectrum of `H`, which gives compactly supported test functions with the same value at `H`, and
+the cutoff is removed by dominated convergence.
 -/
 
 @[expose] public section
@@ -99,7 +100,7 @@ theorem lorentzian_cutoff_compact (R : ℝ) : HasCompactSupport (lorentzianCutof
   unfold lorentzianCutoff
   exact max_eq_left ((min_le_right _ _).trans (by linarith))
 
-/-- The Lorentzian, cut off outside `[-R, R]`. -/
+/-- The Lorentzian times the cutoff that is `1` on `[-R, R]` and `0` outside `[-R-1, R+1]`. -/
 noncomputable def lorentzianTest (η E R u : ℝ) : ℂ :=
   ((lorentzianCutoff R u * lorentzianFun η E u : ℝ) : ℂ)
 
@@ -167,8 +168,8 @@ theorem lorentzian_integral (g η : ℝ) (hη : 0 < η) (l : Fin d) (E : ℝ) (m
   simp_rw [hconst] at hlim
   exact tendsto_nhds_unique hlim tendsto_const_nhds
 
-/-- The Lorentzian form of the conductivity:
-`σ_{η,l}(E) = π⁻¹ ∫ L(a) L(b) dm(a,b)`, `L(u) = η/((u - E)² + η²)`. -/
+/-- The Lorentzian form of the conductivity, for `η > 0` and the current--current spectral measure `m` in the
+direction `l`: `σ_{η,l}(E) = π⁻¹ ∫ L(a) L(b) dm(a,b)`, `L(u) = η/((u - E)² + η²)`. -/
 theorem conductivity_lorentzian_proof (g η : ℝ) (hη : 0 < η) (l : Fin d) (E : ℝ)
     (m : Measure (ℝ × ℝ)) (hm : IsCurrentMeasure (d := d) g l m) :
     conductivity g η l E = Real.pi⁻¹ *

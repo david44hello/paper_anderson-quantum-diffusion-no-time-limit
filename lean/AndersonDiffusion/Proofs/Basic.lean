@@ -8,6 +8,10 @@ public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Exp
 
 /-!
 # Basic facts on the lattice operators, the evolution, the resolvent and the functional calculus
+
+Pointwise formulas, adjoints and norms for the operators of Section 1.1, the rules for `F(A)`,
+`exp(-itA)` and `(A - z)⁻¹` for a self-adjoint `A`, the resolvent identity, the Ward identity and
+the symmetry of the Green function.
 -/
 
 @[expose] public section

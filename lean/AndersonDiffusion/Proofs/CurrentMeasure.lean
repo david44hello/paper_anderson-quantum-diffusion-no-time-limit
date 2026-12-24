@@ -11,7 +11,7 @@ public import Mathlib.Order.Filter.Ultrafilter.Basic
 public import Mathlib.Topology.PartitionOfUnity
 
 /-!
-# The current--current spectral measure
+# The current--current spectral measure of Section 1.1 exists and is unique
 
 Write `S(f,h) = 𝒯(f(H) v_l h(H) v_l)` for the current--current correlation of two functions.
 
@@ -216,8 +216,8 @@ private theorem currentmeasure_star_velocity (l : Fin d) :
   rw [map_smulₛₗ, map_sub, h1, h2, map_neg, Complex.conj_I, neg_neg]
   module
 
-/-- The correlation of two nonnegative functions is nonnegative:
-`S(u,w) = 𝔼‖√w(H) v_l √u(H) e₀‖²`. -/
+/-- The correlation of two continuous nonnegative functions is nonnegative. The proof writes it as `𝔼‖√w(H)
+v_l √u(H) e₀‖²`. -/
 theorem currentmeasure_nonneg (g : ℝ) (l : Fin d) {u w : ℝ → ℝ} (hu : Continuous u)
     (hw : Continuous w) (hu0 : ∀ x, 0 ≤ u x) (hw0 : ∀ x, 0 ≤ w x) :
     ∃ r : ℝ≥0, currentmeasureForm g l (fun x => (u x : ℂ)) (fun x => (w x : ℂ)) = (r : ℂ) := by

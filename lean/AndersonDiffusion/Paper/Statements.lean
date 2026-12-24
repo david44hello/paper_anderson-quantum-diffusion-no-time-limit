@@ -2,7 +2,7 @@
 module
 
 public import AndersonDiffusion.Defs.Finite
-public import AndersonDiffusion.Defs.Inputs
+public import AndersonDiffusion.Defs.Steps
 public import Mathlib.LinearAlgebra.Matrix.Rank
 public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 public import Mathlib.MeasureTheory.Function.L1Space.Integrable
@@ -32,15 +32,16 @@ public import AndersonDiffusion.Proofs.PositiveMass
 public import AndersonDiffusion.Proofs.Quenched
 
 /-!
-# The formalized results
+# The numbered statements of the paper
 
-Each theorem states one result or one displayed step of the paper, named by its number there.
-The disorder strength `λ` of the paper is written `g`.
+Each theorem states one result or one displayed step of the paper, named by its number there, with
+`g` for the disorder strength `λ`.
 
-Theorem 1.1, its Laplace limit (4.4) and Theorem 1.2 take their analytic inputs as explicit
-hypotheses: `ShellRegularity`, `PhysicalRowLimit` (the limit (3.11) of Proposition 3.4(2)) and
-`AbelQuantiles` (the limit (1.8) of Theorem 1.2(1)). The finite-volume steps of Lemma 3.2(1) and
-Proposition 3.4(1) take the comparison of the forms as a hypothesis.
+Some theorems have an earlier step of the proof as a hypothesis: `ShellRegularity` (Section 1.1),
+`PhysicalRowLimit` (the limit (3.11)) or `AbelQuantiles` (the limit (1.8)). In the finite-volume
+steps of Lemma 3.2(1) and Proposition 3.4(1) the hypothesis is a comparison of quadratic forms. All
+these steps are proved in this library, and `Paper.Main` has the main theorems without such
+hypotheses.
 -/
 
 @[expose] public section
@@ -95,23 +96,23 @@ theorem free_spectral (f : ℝ → ℂ) (hf : Continuous f) (x : Site d) :
       ∫ q, Complex.exp (Complex.I * (∑ j, q j * (x j : ℝ) : ℝ)) * f (dispersion q) ∂momentum d :=
   free_spectral_proof f hf x
 
-/-! ## Continuous damping and the finite-volume transfer (Section 2) -/
+/-! ## From the damped resolvent to the true resolvent (Section 2) -/
 
-/-- The choice (2.1) of the stage: with `s_j = (g²/3) 4^{n₀ - j}`, every `η ∈ (0, s_{n₀}/3]` has
-`η/s_m ∈ [1/3, 4/3]` for some `m ≥ n₀`. -/
+/-- The choice (2.1) of the stage: with `s_j = s₀ 4^{n₀ - j}`, every `η ∈ (0, s₀/3]` has
+`η/s_m ∈ [1/3, 4/3]` for some `m ≥ n₀`. In the paper `s₀ = s_{n₀} = g²/3`. -/
 theorem eq_2_1_schedule (s₀ η : ℝ) (n₀ : ℕ) (hη : 0 < η) (hηs : η ≤ s₀ / 3) :
     ∃ m : ℕ, n₀ ≤ m ∧ η / (s₀ / 4 ^ (m - n₀)) ∈ Set.Icc (1 / 3 : ℝ) (4 / 3) :=
   eq_2_1_schedule_proof s₀ η n₀ hη hηs
 
-/-- The scale ratios of the sweeps: `(s/4 + η)/(s + η) ∈ [1/4, 7/16]` if `η ≤ s/3`, and
+/-- The scale ratios of the sweeps, for `s, η > 0`: `(s/4 + η)/(s + η) ∈ [1/4, 7/16]` if `η ≤ s/3`, and
 `η/(s + η) ∈ [1/4, 4/7]` if `η/s ∈ [1/3, 4/3]`. -/
 theorem sweep_ratios (s η : ℝ) (hs : 0 < s) (hη : 0 < η) :
     (η ≤ s / 3 → (s / 4 + η) / (s + η) ∈ Set.Icc (1 / 4 : ℝ) (7 / 16)) ∧
       (η / s ∈ Set.Icc (1 / 3 : ℝ) (4 / 3) → η / (s + η) ∈ Set.Icc (1 / 4 : ℝ) (4 / 7)) :=
   sweep_ratios_proof s η hs hη
 
-/-- The bound `ε_*(g) = C ∑_{j > n₀} 2^j exp(-4^{cj})`, `4^{n₀} ≥ c₁/g²`, decays faster than every
-power of `g` (Lemma 2.2). -/
+/-- The bound `ε_*(g) = C ∑_{j > n₀} 2^j exp(-4^{cj})`, with `c, c₁ > 0` and `4^{n₀} ≥ c₁/g²`, decays faster
+than every power of `g` as `g ↓ 0` (Lemma 2.2). -/
 theorem lemma_2_2_series_decay (C c c₁ : ℝ) (hc : 0 < c) (hc₁ : 0 < c₁) (p : ℕ)
     (n₀ : ℝ → ℕ) (hn : ∀ g, 0 < g → g < 1 → c₁ / g ^ 2 ≤ 4 ^ n₀ g) :
     (∀ n : ℕ, Summable fun j : ℕ =>
@@ -120,13 +121,14 @@ theorem lemma_2_2_series_decay (C c c₁ : ℝ) (hc : 0 < c) (hc₁ : 0 < c₁) 
         (2 : ℝ) ^ (n₀ g + 1 + j) * Real.exp (-(4 : ℝ) ^ (c * (n₀ g + 1 + j))))) (𝓝[>] 0) (𝓝 0) :=
   lemma_2_2_series_decay_proof C c c₁ hc hc₁ p n₀ hn
 
-/-- The identity (2.10): `f_ζ(B) - f_ζ(C) = (1 - ζB)⁻¹ (B - C) (1 - ζC)⁻¹`. -/
+/-- The identity (2.10) for Hermitian `B`, `C` and `Im ζ > 0`:
+`f_ζ(B) - f_ζ(C) = (1 - ζB)⁻¹ (B - C) (1 - ζC)⁻¹`. -/
 theorem eq_2_10 {n : Type*} [Fintype n] [DecidableEq n] (ζ : ℂ) (hζ : 0 < ζ.im)
     (B C : Matrix n n ℂ) (hB : B.IsHermitian) (hC : C.IsHermitian) :
     cayley ζ B - cayley ζ C = (1 - ζ • B)⁻¹ * (B - C) * (1 - ζ • C)⁻¹ :=
   eq_2_10_proof ζ hζ B C hB hC
 
-/-- The bounds (2.11), with explicit constants. -/
+/-- The bounds (2.11) for Hermitian `B`, `C` and `Im ζ > 0`, with explicit constants. -/
 theorem eq_2_11 {n : Type*} [Fintype n] [DecidableEq n] (ζ : ℂ) (hζ : 0 < ζ.im)
     (B C : Matrix n n ℂ) (hB : B.IsHermitian) (hC : C.IsHermitian) :
     hsSq (cayley ζ B - cayley ζ C) ≤ (‖ζ‖ / ζ.im) ^ 4 * hsSq (B - C) ∧
@@ -138,10 +140,10 @@ theorem eq_2_13_step {m n : Type*} [Fintype m] [Fintype n] (M K : Matrix m n ℂ
     ∑ i, ∑ j, |‖M i j‖ ^ 2 - ‖K i j‖ ^ 2| ≤ √(hsSq (M - K)) * (√(hsSq M) + √(hsSq K)) :=
   eq_2_13_step_proof M K
 
-/-! ## The telescoped Boltzmann generator (Section 3) -/
+/-! ## An explicit random walk (Section 3) -/
 
-/-- The normalization of the symbol (3.1): `F̂₀(0) = 1`, and `F̂₀` is real, even and bounded by
-one. -/
+/-- The normalization of the symbol (3.1), if `t₀ > 0`, `Im r > 0` and `r` is the average of the propagator over
+the momentum grid: `F̂₀(0) = 1`, and `F̂₀` is real, even and bounded by one. -/
 theorem eq_3_1_symbol {L : ℕ} [NeZero L] (E t₀ : ℝ) (r : ℂ) (ht : 0 < t₀) (hr : 0 < r.im)
     (hfix : r = (∑ q : Fin d → ZMod L, gridPropagator E t₀ r q) / (L : ℂ) ^ d)
     (k : Fin d → ZMod L) :
@@ -150,8 +152,8 @@ theorem eq_3_1_symbol {L : ℕ} [NeZero L] (E t₀ : ℝ) (r : ℂ) (ht : 0 < t�
   eq_3_1_symbol_proof E t₀ r ht hr hfix k
 
 /-- The affine recursion behind Lemma 3.2(1): if each stage changes a nonnegative form by the
-affine update with ratio `θ` up to the factors `1 ± ε`, and the diagonal terms are `b` up to the
-factors `1 ± ρ`, then the final value is `τ X₀ + (1 - τ) b` up to the product of the factors,
+affine update with ratio `θ ∈ [0,1]` up to the factors `1 ± ε`, and the diagonal terms are `b ≥ 0` up to the
+factors `1 ± ρ`, with `ε, ρ ∈ [0,1)`, then the final value is `τ X₀ + (1 - τ) b` up to the product of the factors,
 with `τ` the product of the ratios. -/
 theorem lemma_3_2_1_recursion (X B θ ε : ℕ → ℝ) (b ρ : ℝ) (M : ℕ) (hX : 0 ≤ X 0) (hb : 0 ≤ b)
     (hρ : ρ ∈ Set.Ico (0 : ℝ) 1) (hθ : ∀ n, θ n ∈ Set.Icc (0 : ℝ) 1)
@@ -166,7 +168,7 @@ theorem lemma_3_2_1_recursion (X B θ ε : ℕ → ℝ) (b ρ : ℝ) (M : ℕ) (
         ((∏ n ∈ Finset.range M, θ n) * X 0 + (1 - ∏ n ∈ Finset.range M, θ n) * b)) :=
   lemma_3_2_1_recursion_proof X B θ ε b ρ M hX hb hρ hθ hε hB hstep
 
-/-- Lemma 3.2(2): for a symmetric doubly stochastic `F₀` and the neutral inverse `X₀` of
+/-- Lemma 3.2(2): for `p > 0`, `τ ∈ (0,1]`, a symmetric doubly stochastic `F₀` and the neutral inverse `X₀` of
 `D₀ = p²(1 - F₀)`, the reference form `τ X₀ + (1 - τ) p⁻²` is inverted on neutral charges by
 `p²(1 - Q)`, where `Q = ∑_{r ≥ 1} τ(1 - τ)^{r-1} F₀^r` is symmetric and doubly stochastic. -/
 theorem lemma_3_2_2 {n : Type*} [Fintype n] [DecidableEq n] [Nonempty n] (F₀ X₀ : Matrix n n ℝ)
@@ -180,8 +182,8 @@ theorem lemma_3_2_2 {n : Type*} [Fintype n] [DecidableEq n] [Nonempty n] (F₀ X
             (p ^ 2 • (1 - Q)) = 1 - Matrix.of fun _ _ => (Fintype.card n : ℝ)⁻¹ :=
   lemma_3_2_2_proof F₀ X₀ p τ hp hτ hsymm hpos hrow hX
 
-/-- Lemma 3.2(3): an eigenvector of the one-step kernel `F₀` with eigenvalue `f` is an eigenvector
-of `p²(1 - Q)` with eigenvalue `p² m_τ(f)`; moreover `m_τ ∈ [0,2]` and (3.6) holds. -/
+/-- Lemma 3.2(3), for `τ ∈ (0,1]`: an eigenvector of the one-step kernel `F₀` with eigenvalue `f ∈ [-1,1]` is an
+eigenvector of `p²(1 - Q)` with eigenvalue `p² m_τ(f)`; moreover `m_τ ∈ [0,2]` and (3.6) holds. -/
 theorem lemma_3_2_3 {n : Type*} [Fintype n] [DecidableEq n] (F₀ Q : Matrix n n ℝ) (p τ f : ℝ)
     (ψ : n → ℂ) (hτ : τ ∈ Set.Ioc (0 : ℝ) 1) (hf : f ∈ Set.Icc (-1 : ℝ) 1)
     (hQ : HasSum (fun r : ℕ => (τ * (1 - τ) ^ r) • F₀ ^ (r + 1)) Q)
@@ -201,21 +203,21 @@ theorem prop_3_3_second_derivative (w : ℂ) (hw : 0 < w.im) (a b : Fin d) :
           ‖((dispersion q : ℂ) - w)⁻¹‖ ^ 4 : ℝ) : ℂ) ∂momentum d :=
   prop_3_3_second_derivative_proof w hw a b
 
-/-- The two Lorentzian integrals in the proof of Proposition 3.3. -/
+/-- The two Lorentzian integrals in the proof of Proposition 3.3, for `γ > 0`. -/
 theorem prop_3_3_lorentzian (γ : ℝ) (hγ : 0 < γ) :
     ∫ x : ℝ, ((x ^ 2 + γ ^ 2) ^ 2)⁻¹ = Real.pi / (2 * γ ^ 3) ∧
       ∫ x : ℝ, |x| * ((x ^ 2 + γ ^ 2) ^ 2)⁻¹ = (γ ^ 2)⁻¹ :=
   prop_3_3_lorentzian_proof γ hγ
 
-/-- The step to (3.8): if `τ → 0⁺` and `(1 - F̂₀)/τ → D`, then `1 - m_τ → 1/(1 + D)`. -/
+/-- The step to (3.8): if `τ → 0⁺` and `(1 - F̂₀)/τ → D` with `D ≥ 0`, then `1 - m_τ → 1/(1 + D)`. -/
 theorem eq_3_8_step {ι : Type*} {u : Filter ι} (τ f : ι → ℝ) (D : ℝ) (hD : 0 ≤ D)
     (hτpos : ∀ᶠ i in u, 0 < τ i) (hτ : Tendsto τ u (𝓝 0))
     (hf : Tendsto (fun i => (1 - f i) / τ i) u (𝓝 D)) :
     Tendsto (fun i => 1 - mTau (τ i) (f i)) u (𝓝 (1 / (1 + D))) :=
   eq_3_8_step_proof τ f D hD hτpos hτ hf
 
-/-- The row identity (3.9): if `F p = q`, then each row `Fᵢⱼ pⱼ/qᵢ` is a probability law, and for
-unimodular `χ` the Ward Laplacian satisfies `(D χ)ᵢ = pᵢ qᵢ χᵢ (1 - φᵢ)`,
+/-- The row identity (3.9): if `F p = q` for positive `p`, `q` and a matrix `F` with entries `≥ 0`, then each row
+`Fᵢⱼ pⱼ/qᵢ` is a probability law, and for unimodular `χ` the Ward Laplacian satisfies `(D χ)ᵢ = pᵢ qᵢ χᵢ (1 - φᵢ)`,
 `φᵢ = ∑ⱼ (Fᵢⱼ pⱼ/qᵢ) χⱼ/χᵢ`. -/
 theorem eq_3_9 {n : Type*} [Fintype n] [DecidableEq n] (p q : n → ℝ) (F : Matrix n n ℝ)
     (hp : ∀ i, 0 < p i) (hq : ∀ i, 0 < q i) (hF : ∀ i j, 0 ≤ F i j) (hward : F *ᵥ p = q)
@@ -225,12 +227,12 @@ theorem eq_3_9 {n : Type*} [Fintype n] [DecidableEq n] (p q : n → ℝ) (F : Ma
         (p i * q i : ℝ) * χ i * (1 - ∑ j, ((F i j * p j / q i : ℝ) : ℂ) * (χ j / χ i)) :=
   eq_3_9_proof p q F hp hq hF hward χ hχ i
 
-/-- Proposition 3.4(1), the survivor plane-wave step, with explicit constants. On a finite set of
-sites let `Q` be symmetric and doubly stochastic with only constant fixed vectors, `A` a nonempty
-set of active sites and `χ` a unimodular eigenvector, `p²(1 - Q)χ = p² m χ`, `m ∈ [0,2]`. Suppose
-the form of the Ward Laplacian on `A` lies between the multiples `(1+ε)⁻¹` and `(1-ε)⁻¹` of the
-form of `p²(1 - Q)` at the harmonic extension across `Aᶜ` (its Schur complement), and
-`|pᵢqᵢ - p²| ≤ ρ p²`. Then `N⁻¹ ∑_{i ∈ A} |φᵢ - (1 - m)|² ≤ 64 (ε² + |Aᶜ|/N) + 8 ρ²`. -/
+/-- Proposition 3.4(1), the survivor plane-wave step, with explicit constants. On a finite set of sites let `Q` be
+symmetric and doubly stochastic with only constant fixed vectors, `A` a nonempty set of active sites and `χ` a
+unimodular eigenvector, `p²(1 - Q)χ = p² m χ`, `m ∈ [0,2]`. Suppose the form of the Ward Laplacian on `A`, for positive
+`p`, `q = F p` and a symmetric `F` with entries `≥ 0`, lies between the multiples `(1+ε)⁻¹` and `(1-ε)⁻¹` of the form of
+`p²(1 - Q)` at the harmonic extension across `Aᶜ` (its Schur complement), with `0 ≤ ε ≤ 1/2`, and `|pᵢqᵢ - p²| ≤ ρ p²`.
+Then `N⁻¹ ∑_{i ∈ A} |φᵢ - (1 - m)|² ≤ 64 (ε² + |Aᶜ|/N) + 8 ρ²`. -/
 theorem prop_3_4_1 {V : Type*} [Fintype V] [DecidableEq V] (Q : Matrix V V ℝ) (hsymm : Q.IsSymm)
     (hpos : ∀ x y, 0 ≤ Q x y) (hrow : ∀ x, ∑ y, Q x y = 1)
     (hker : ∀ f : V → ℝ, Q *ᵥ f = f → ∀ x y, f x = f y) (A : Finset V) (hA : A.Nonempty)
@@ -251,7 +253,7 @@ theorem prop_3_4_1 {V : Type*} [Fintype V] [DecidableEq V] (Q : Matrix V V ℝ) 
       64 * (ε ^ 2 + ((Aᶜ.card : ℝ) / Fintype.card V)) + 8 * ρ ^ 2 :=
   prop_3_4_1_proof Q hsymm hpos hrow hker A hA P m ε ρ hP hm hε χ hχ hQχ p q F hp hq hF hFpos hward hpq hlow hupp
 
-/-- The deterministic off-diagonal decay in the proof of Proposition 3.4(2): with
+/-- The deterministic off-diagonal decay in the proof of Proposition 3.4(2): for `Im z > 0` and
 `κ₀ = min(1, Im z/(8d))`, `∑ₓ exp(2κ₀|x|₁) |G(z)_{x0}|² ≤ (2/Im z)²`, and the mass outside the
 ball of radius `R` is at most `4 (Im z)⁻² exp(-2κ₀R)`. -/
 theorem prop_3_4_2_decay (hd : 0 < d) (g : ℝ) (ω : Disorder d) (z : ℂ) (hz : 0 < z.im) (R : ℝ) :
@@ -264,28 +266,29 @@ theorem prop_3_4_2_decay (hd : 0 < d) (g : ℝ) (ω : Disorder d) (z : ℂ) (hz 
           4 * (z.im ^ 2)⁻¹ * Real.exp (-(2 * min 1 (z.im / (8 * d)) * R)) :=
   prop_3_4_2_decay_proof hd g ω z hz R
 
-/-! ## Unitary dynamics and tracial equicontinuity (Section 4) -/
+/-! ## From time averages to a fixed time (Section 4) -/
 
-/-- Lemma 4.1(1), the operator bound: `‖F(H) - F(H₀)‖ ≤ C_F^{(1)} g`. -/
+/-- Lemma 4.1(1), the operator bound, for a test function `F` and `g > 0`: `‖F(H) - F(H₀)‖ ≤ C_F^{(1)} g`. -/
 theorem lemma_4_1_1_operator (F : ℝ → ℂ) (hF : IsTestFunction F)
     (g : ℝ) (hg : 0 < g) (ω : Disorder d) :
     ‖filterOp F (hamiltonian g ω) - filterOp F (freeH d)‖ ≤ fourierWeight F * g :=
   lemma_4_1_1_operator_proof F hF g hg ω
 
-/-- Lemma 4.1(1), the mass bound, with the free density of states as the law of `a(q)`. -/
+/-- Lemma 4.1(1), the mass bound, for a test function `F` and `g > 0`. The free mass is written as the integral of
+`|F(a(q))|²` over the momentum cell. -/
 theorem lemma_4_1_1_mass (F : ℝ → ℂ) (hF : IsTestFunction F)
     (g : ℝ) (hg : 0 < g) (ω : Disorder d) :
     |‖filterOp F (hamiltonian g ω) (delta 0)‖ ^ 2 - ∫ q, ‖F (dispersion q)‖ ^ 2 ∂momentum d| ≤
       2 * supNorm F * fourierWeight F * g + fourierWeight F ^ 2 * g ^ 2 :=
   lemma_4_1_1_mass_proof F hF g hg ω
 
-/-- Lemma 4.1(2): `‖[W_k, F(H)]‖ ≤ 2√d C_F^{(1)} |k|`. -/
+/-- Lemma 4.1(2), for a test function `F`: `‖[W_k, F(H)]‖ ≤ 2√d C_F^{(1)} |k|`. -/
 theorem lemma_4_1_2 (F : ℝ → ℂ) (hF : IsTestFunction F)
     (g : ℝ) (ω : Disorder d) (k : Vec d) :
     ‖comm (phaseOp k) (filterOp F (hamiltonian g ω))‖ ≤ 2 * √d * fourierWeight F * ‖k‖ :=
   lemma_4_1_2_proof F hF g ω k
 
-/-- The Plancherel identity (4.1), for every vector `φ` and every bounded operator `B`. -/
+/-- The Plancherel identity (4.1) for `η > 0`, for every vector `φ` and every bounded operator `B`. -/
 theorem eq_4_1_plancherel (g η : ℝ) (hη : 0 < η) (ω : Disorder d) (φ : State d) (B : Op d) :
     2 * (η : ℂ) * ∫ t in Set.Ioi (0 : ℝ), (Real.exp (-(2 * η * t)) : ℂ) *
         ⟪evol (hamiltonian g ω) t φ, B (evol (hamiltonian g ω) t φ)⟫_ℂ =
@@ -294,8 +297,8 @@ theorem eq_4_1_plancherel (g η : ℝ) (hη : 0 < η) (ω : Disorder d) (φ : St
           B (resolventOp (hamiltonian g ω) (E + η * Complex.I) φ)⟫_ℂ :=
   eq_4_1_plancherel_proof g η hη ω φ B
 
-/-- The filter replacement (4.2), for every multiplier `f` with `|f| ≤ 1`: the paper uses it for
-the phases `exp(i k·x)` and for indicator functions. -/
+/-- The filter replacement (4.2) for `η > 0` and `0 < g ≤ 1`, for every multiplier `f` with `|f| ≤ 1`: the paper uses it
+for the phases `exp(i k·x)` and for indicator functions. -/
 theorem eq_4_2_filter_replacement (e₂ : ℝ) (he₂ : e₂ ∈ Set.Ioo (0 : ℝ) (1 / 100)) (hd : 3 ≤ d)
     (F : ℝ → ℂ) (hF : IsFilter d e₂ F) (g η : ℝ) (hg : g ∈ Set.Ioc (0 : ℝ) 1) (hη : 0 < η)
     (ω : Disorder d) (f : Site d → ℂ) (hf : ∀ x, ‖f x‖ ≤ 1) :
@@ -320,34 +323,34 @@ theorem lemma_4_3 (r : ℝ → ℂ) (K U O : Set ℝ) (hK : IsCompact K) (hU : I
             ∀ g : ℝ, η ≤ c * g ^ 2 → η / (r E).im ∈ Set.Ioc (0 : ℝ) (g ^ 2 / 9) :=
   lemma_4_3_proof r K U O hK hU hKU hUc hO hUO hr hpos
 
-/-- Lemma 4.4(1), the shift invariance: `𝔼‖[W_k, U_s] U_t F(H) e₀‖² = ψ_k(s)²`. -/
+/-- Lemma 4.4(1), the shift invariance, for a test function `F`: `𝔼‖[W_k, U_s] U_t F(H) e₀‖² = ψ_k(s)²`. -/
 theorem lemma_4_4_1 (F : ℝ → ℂ) (hF : IsTestFunction F) (g : ℝ)
     (k : Vec d) (s t : ℝ) :
     ∫ ω, ‖comm (phaseOp k) (evol (hamiltonian g ω) s) (wave g F t ω)‖ ^ 2 ∂disorder d =
       phaseSeminorm g F k s ^ 2 :=
   lemma_4_4_1_proof F hF g k s t
 
-/-- Lemma 4.4(2), symmetry and subadditivity. -/
+/-- Lemma 4.4(2), symmetry and subadditivity, for a test function `F`. -/
 theorem lemma_4_4_2 (F : ℝ → ℂ) (hF : IsTestFunction F) (g : ℝ)
     (k : Vec d) (s u v : ℝ) :
     phaseSeminorm g F k (-s) = phaseSeminorm g F k s ∧
       phaseSeminorm g F k (u + v) ≤ phaseSeminorm g F k u + phaseSeminorm g F k v :=
   lemma_4_4_2_proof F hF g k s u v
 
-/-- Lemma 4.4(3), the averaging bound `sup_{0≤s≤h} ψ_k(s) ≤ (2/h) ∫₀^{2h} ψ_k(u) du`. -/
+/-- Lemma 4.4(3), for a test function `F`, the averaging bound `sup_{0≤s≤h} ψ_k(s) ≤ (2/h) ∫₀^{2h} ψ_k(u) du`. -/
 theorem lemma_4_4_3 (F : ℝ → ℂ) (hF : IsTestFunction F) (g : ℝ)
     (k : Vec d) (h s : ℝ) (hh : 0 < h) (hs : s ∈ Set.Icc 0 h) :
     phaseSeminorm g F k s ≤ 2 / h * ∫ u in (0 : ℝ)..(2 * h), phaseSeminorm g F k u :=
   lemma_4_4_3_proof F hF g k h s hh hs
 
-/-- Lemma 4.4(4): `𝔼|Z_{t+s,k} - Z_{t,k}| ≤ (𝔼‖F(H)e₀‖²)^{1/2} ψ_k(s)`. -/
+/-- Lemma 4.4(4), for a test function `F`: `𝔼|Z_{t+s,k} - Z_{t,k}| ≤ (𝔼‖F(H)e₀‖²)^{1/2} ψ_k(s)`. -/
 theorem lemma_4_4_4 (F : ℝ → ℂ) (hF : IsTestFunction F) (g : ℝ)
     (k : Vec d) (s t : ℝ) :
     ∫ ω, ‖charZ g F (t + s) k ω - charZ g F t k ω‖ ∂disorder d ≤
       √(avgMass d g F) * phaseSeminorm g F k s :=
   lemma_4_4_4_proof F hF g k s t
 
-/-- Lemma 4.4(5), the Laplace bound (4.3). -/
+/-- Lemma 4.4(5), the Laplace bound (4.3), for a test function `F`. -/
 theorem lemma_4_4_5 (F : ℝ → ℂ) (hF : IsTestFunction F) (g : ℝ)
     (k : Vec d) (h s : ℝ) (hh : 0 < h) (hs : s ∈ Set.Icc 0 h) :
     phaseSeminorm g F k s ≤
@@ -370,9 +373,10 @@ theorem eq_4_5_truncation (μ : Measure (Vec d)) [IsProbabilityMeasure μ] (R : 
       (1 - (∫ x, Complex.exp (Complex.I * (θ * x j : ℝ)) ∂μ).re) :=
   eq_4_5_truncation_proof μ R hR
 
-/-- The Laplace limit (4.4) in the proof of Theorem 1.1, from the two analytic inputs: for every
-`α > 0`, `∫₀^∞ exp(-ατ) Z_{τT, gξ/√T} dτ` converges in `L¹(ℙ)` to
-`∫₀^∞ exp(-ατ) ∫ |F|² ρ₀ exp(-D₀|ξ|²τ) dE dτ`. -/
+/-- The Laplace limit (4.4) in the proof of Theorem 1.1, with the regularity of the energy shells
+and the limit (3.11) as hypotheses: for every `α > 0`,
+`∫₀^∞ exp(-ατ) (Z_{τT, gξ/√T} - Y_∞(τ)) dτ` tends to zero in `L¹(ℙ)`, where
+`Y_∞(τ) = ∫ |F|² ρ₀ exp(-D₀|ξ|²τ) dE`. -/
 theorem eq_4_4_laplace (hd : 3 ≤ d) (e₂ : ℝ) (he₂ : e₂ ∈ Set.Ioo (0 : ℝ) (1 / 100))
     (hshell : ShellRegularity d e₂) (hrow : PhysicalRowLimit d e₂) (F : ℝ → ℂ)
     (hF : IsFilter d e₂ F) (g T : ℕ → ℝ) (hgpos : ∀ n, 0 < g n) (hg : Tendsto g atTop (𝓝 0))
@@ -383,10 +387,11 @@ theorem eq_4_4_laplace (hd : 3 ≤ d) (e₂ : ℝ) (he₂ : e₂ ∈ Set.Ioo (0 
             ℂ))‖ ∂disorder d) atTop (𝓝 0) :=
   eq_4_4_laplace_proof hd e₂ he₂ hshell hrow F hF g T hgpos hg hT ξ α hα
 
-/-- **Theorem 1.1** (quenched quantum diffusion beyond all polynomial time scales), from the two
-analytic inputs. For every sequence `g_n ↓ 0` with `T_n g_n² → ∞`, with no upper restriction on
-`T_n`, the quenched position laws converge to the Gaussian heat-kernel mixture: the expectation
-(1.6) tends to zero for every bounded continuous `f`, and the convergence holds in probability. -/
+/-- **Theorem 1.1** (quenched quantum diffusion with no upper limit on the time), with the
+regularity of the energy shells and the limit (3.11) as hypotheses. For every sequence `g n → 0`,
+`g n > 0`, with `T n * g n ^ 2 → ∞` the quenched position laws converge to the Gaussian mixture: the
+expectation (1.6) tends to zero for every bounded continuous `f`, and the convergence holds in
+probability. `theorem_1_1` in `Paper.Main` has neither of the two hypotheses. -/
 theorem thm_1_1 (hd : 3 ≤ d) (e₂ : ℝ) (he₂ : e₂ ∈ Set.Ioo (0 : ℝ) (1 / 100))
     (hshell : ShellRegularity d e₂) (hrow : PhysicalRowLimit d e₂) (F : ℝ → ℂ)
     (hF : IsFilter d e₂ F) (hF0 : F ≠ 0) (g T : ℕ → ℝ) (hgpos : ∀ n, 0 < g n)
@@ -400,7 +405,7 @@ theorem thm_1_1 (hd : 3 ≤ d) (e₂ : ℝ) (he₂ : e₂ ∈ Set.Ioo (0 : ℝ) 
             fun _ => ∫ y, f y ∂limitLaw d e₂ F :=
   thm_1_1_proof hd e₂ he₂ hshell hrow F hF hF0 g T hgpos hg hT
 
-/-! ## Algebra of the local recovery (Section 5) -/
+/-! ## Fixed disorder: both spatial tails (Section 5) -/
 
 /-- The exact identity in the proof of Lemma 5.2: if `(H-E)B = B(H-E) = η` and
 `Π = L P + J (H-E)` with `Π` and `H - E` Hermitian, then
@@ -412,7 +417,7 @@ theorem lemma_5_2_identity {n a : Type*} [Fintype n] [DecidableEq n] [Fintype a]
     Pr * B * Pr - L * P * B * Pᴴ * Lᴴ = (η : ℂ) • (J * Pr) + (η : ℂ) • (L * P * Jᴴ) :=
   lemma_5_2_identity_proof K B Pr J P L η hK hPr hKB hBK hrec
 
-/-- The change of damping in Proposition 5.4: with `Y = L B_A L*`, `U = L* L` and
+/-- The change of damping in Proposition 5.4, for a Hermitian matrix `B_A`: with `Y = L B_A L*`, `U = L* L` and
 `C = B_A (1 - i U B_A)⁻¹`, `f_i(Y) = L C L*` and `Im C = C* U C`. -/
 theorem prop_5_4_damping {n a : Type*} [Fintype n] [DecidableEq n] [Fintype a] [DecidableEq a]
     (BA : Matrix a a ℂ) (L : Matrix n a ℂ) (hB : BA.IsHermitian) :
@@ -429,16 +434,17 @@ theorem prop_5_4_hs_comparison {n : Type*} [Fintype n] [DecidableEq n] (B D : Ma
     (h₁ : (D - B).PosSemidef) (h₂ : (D + B).PosSemidef) : hsSq B ≤ hsSq D :=
   prop_5_4_hs_comparison_proof B D h₁ h₂
 
-/-- **Theorem 1.2(1)**, the step from (1.8) to (1.9): the Abel averages control the Cesàro
-averages. -/
+/-- **Theorem 1.2(1)**, the step from (1.8) to (1.9), for a test function `F`: if the Abel averages have
+diffusive quantiles, so have the Cesàro averages. -/
 theorem thm_1_2_1_cesaro (g : ℝ) (F : ℝ → ℂ) (hF : IsTestFunction F)
     (habel : AbelQuantiles d g F) : CesaroQuantiles d g F :=
   thm_1_2_1_cesaro_proof g F hF habel
 
-/-! ## Deterministic-time transport at fixed disorder (Section 6) -/
+/-! ## Fixed disorder at a fixed time (Section 6) -/
 
-/-- The bound (6.1): the characteristic function of the position law at the deterministic time `T`
-is controlled by the Abel average at the rate `1/T`. -/
+/-- The bound (6.1), for a test function `F` with positive averaged mass and `T > 0`: the characteristic function of the
+position law at the deterministic time `T` is controlled by the Abel average at the rate `1/T`, up to a multiple of
+`|k|²`. -/
 theorem eq_6_1 (g : ℝ) (F : ℝ → ℂ) (hF : IsTestFunction F)
     (hmass : 0 < avgMass d g F) (T : ℝ) (hT : 0 < T) (k : Vec d) :
     1 - ∑' x : Site d, Real.cos (dotSite k x) * avgLaw g F T x ≤
@@ -454,8 +460,8 @@ theorem mass_positive (hd : 3 ≤ d) (e₂ : ℝ) (he₂ : e₂ ∈ Set.Ioo (0 :
     (F : ℝ → ℂ) (hF : IsFilter d e₂ F) (hF0 : F ≠ 0) : 0 < avgMass d g F :=
   mass_positive_proof hd e₂ he₂ g F hF hF0
 
-/-- **Theorem 1.2(2)** (deterministic-time tightness and positive diffusive fraction), from the
-Abel quantiles (1.8) of Theorem 1.2(1). -/
+/-- **Theorem 1.2(2)** (tightness at deterministic times and a positive diffusive fraction), with
+the limit (1.8) of Theorem 1.2(1) as a hypothesis. -/
 theorem thm_1_2_2 (hd : 3 ≤ d) (e₂ : ℝ) (he₂ : e₂ ∈ Set.Ioo (0 : ℝ) (1 / 100)) (g : ℝ)
     (F : ℝ → ℂ) (hF : IsFilter d e₂ F) (hF0 : F ≠ 0) (habel : AbelQuantiles d g F) :
     (∀ ε > 0, ∃ R₀ > 0, ∀ R ≥ R₀, ∀ᶠ T in atTop,
@@ -466,7 +472,7 @@ theorem thm_1_2_2 (hd : 3 ≤ d) (e₂ : ℝ) (he₂ : e₂ ∈ Set.Ioo (0 : ℝ
             ∑' x : Site d, ENNReal.ofReal (‖sitePoint x‖ ^ 2 * avgLaw g F T x) :=
   thm_1_2_2_proof hd e₂ he₂ g F hF hF0 habel
 
-/-! ## Conductivity and Drude weight (Section 7) -/
+/-! ## Conductivity and zero Drude weight (Section 7) -/
 
 /-- The cyclicity of the trace per unit volume for bounded covariant random operators. -/
 theorem trace_cyclic (A B : Disorder d → Op d) (hA : IsBoundedRandom A) (hB : IsBoundedRandom B)
@@ -475,7 +481,7 @@ theorem trace_cyclic (A B : Disorder d → Op d) (hA : IsBoundedRandom A) (hB : 
   trace_cyclic_proof A B hA hB hAc hBc
 
 /-- The resolvent shift in Section 7: `[W, G(z₀)] = B_z [W, G(z)] B_z`, `B_z = 1 + (z₀ - z)G(z₀)`,
-for every bounded operator `W`. -/
+for `Im z > 0`, `Im z₀ > 0` and every bounded operator `W`. -/
 theorem resolvent_shift (g : ℝ) (ω : Disorder d) (W : Op d) (z₀ z : ℂ) (hz₀ : 0 < z₀.im)
     (hz : 0 < z.im) :
     comm W (resolventOp (hamiltonian g ω) z₀) =
@@ -484,7 +490,7 @@ theorem resolvent_shift (g : ℝ) (ω : Disorder d) (W : Op d) (z₀ z : ℂ) (h
           (1 + (z₀ - z) • resolventOp (hamiltonian g ω) z₀) :=
   resolvent_shift_proof g ω W z₀ z hz₀ hz
 
-/-- The comparison of the two commutators:
+/-- The comparison of the two commutators, for `Im z > 0` and `Im z₀ > 0`:
 `𝔼‖[W_k, G(z₀)]e₀‖² ≤ (1 + |z₀ - z|/Im z₀)⁴ 𝔼‖[W_k, G(z)]e₀‖²`. -/
 theorem commutator_comparison (g : ℝ) (k : Vec d) (z₀ z : ℂ) (hz₀ : 0 < z₀.im) (hz : 0 < z.im) :
     ∫ ω, ‖comm (phaseOp k) (resolventOp (hamiltonian g ω) z₀) (delta 0)‖ ^ 2 ∂disorder d ≤
@@ -492,7 +498,7 @@ theorem commutator_comparison (g : ℝ) (k : Vec d) (z₀ z : ℂ) (hz₀ : 0 < 
         ∫ ω, ‖comm (phaseOp k) (resolventOp (hamiltonian g ω) z) (delta 0)‖ ^ 2 ∂disorder d :=
   commutator_comparison_proof g k z₀ z hz₀ hz
 
-/-- The Kubo identity in Section 7:
+/-- The Kubo identity in Section 7, for `η > 0`:
 `η² 𝔼 ∑ₓ |x_l|² |G(E+iη)_{x0}|² = π σ_{η,l}(E)`. -/
 theorem kubo_identity (g η E : ℝ) (hη : 0 < η) (l : Fin d) :
     (∀ ω : Disorder d, Summable fun x : Site d =>
@@ -509,22 +515,23 @@ theorem current_measure_existsUnique (g : ℝ) (l : Fin d) :
   current_measure_existsUnique_proof g l
 
 /-- The conductivity as a double Lorentzian average of the current--current spectral measure `m`
-(Section 1.1): `σ_{η,l}(E) = π⁻¹ ∫ η/((a-E)²+η²) · η/((b-E)²+η²) dm(a,b)`. -/
+(Section 1.1), for `η > 0`: `σ_{η,l}(E) = π⁻¹ ∫ η/((a-E)²+η²) · η/((b-E)²+η²) dm(a,b)`. -/
 theorem conductivity_lorentzian (g η : ℝ) (hη : 0 < η) (l : Fin d) (E : ℝ) (m : Measure (ℝ × ℝ))
     (hm : IsCurrentMeasure (d := d) g l m) :
     conductivity g η l E = Real.pi⁻¹ *
       ∫ p, η / ((p.1 - E) ^ 2 + η ^ 2) * (η / ((p.2 - E) ^ 2 + η ^ 2)) ∂m :=
   conductivity_lorentzian_proof g η hη l E m hm
 
-/-- **Theorem 1.2(3)**, the conductivity bound (1.10), from the two analytic inputs: for a
-constant `c > 0` and every small `g`, `σ_{η,l}(E) ≥ c g⁻²` for all `E ∈ I_d` and all small `η`. -/
+/-- **Theorem 1.2(3)**, the bound (1.10) for the conductivity, with the regularity of the energy
+shells and the limit (3.11) as hypotheses: for a constant `c > 0` and every small `g`,
+`σ_{η,l}(E) ≥ c g⁻²` for all `E ∈ I_d` and all small `η`. -/
 theorem thm_1_2_3_conductivity (hd : 3 ≤ d) (e₂ : ℝ) (he₂ : e₂ ∈ Set.Ioo (0 : ℝ) (1 / 100))
     (hshell : ShellRegularity d e₂) (hrow : PhysicalRowLimit d e₂) :
     ∃ c > 0, ∃ gd > 0, ∀ g, 0 < g → g < gd → ∀ l : Fin d, ∀ᶠ η in 𝓝[>] (0 : ℝ),
       ∀ E ∈ band d e₂, c * (g ^ 2)⁻¹ ≤ conductivity g η l E :=
   thm_1_2_3_conductivity_proof hd e₂ he₂ hshell hrow
 
-/-- The fourth-moment bound in Section 7: `‖X_l² U_t F(H) e₀‖² ≤ C (1 + |t|)⁴` for every disorder. -/
+/-- The fourth-moment bound in Section 7, for a test function `F`: `‖X_l² U_t F(H) e₀‖² ≤ C (1 + |t|)⁴` for every disorder. -/
 theorem fourth_moment (g : ℝ) (F : ℝ → ℂ) (hF : IsTestFunction F)
     (l : Fin d) :
     ∃ C : ℝ, ∀ (ω : Disorder d) (t : ℝ),
@@ -532,7 +539,7 @@ theorem fourth_moment (g : ℝ) (F : ℝ → ℂ) (hF : IsTestFunction F)
         ∑' x : Site d, (x l : ℝ) ^ 4 * ‖wave g F t ω x‖ ^ 2 ≤ C * (1 + |t|) ^ 4 :=
   fourth_moment_proof g F hF l
 
-/-- The displacement limit that Section 7 obtains from (7.2): for the current--current spectral
+/-- The displacement limit that Section 7 obtains from (7.2): for a test function `F` and the current--current spectral
 measure `m`, `t⁻² 𝔼 ∑ₓ |x_l|² |(U_t F(H) e₀)(x)|² → ∫_{a=b} |F(b)|² dm(a,b)`. -/
 theorem eq_7_2_ballistic (g : ℝ) (F : ℝ → ℂ) (hF : IsTestFunction F)
     (l : Fin d) (m : Measure (ℝ × ℝ)) (hm : IsCurrentMeasure (d := d) g l m) :
@@ -540,8 +547,8 @@ theorem eq_7_2_ballistic (g : ℝ) (F : ℝ → ℂ) (hF : IsTestFunction F)
         ∂disorder d) atTop (𝓝 (∫ p in {p : ℝ × ℝ | p.1 = p.2}, ‖F p.2‖ ^ 2 ∂m)) :=
   eq_7_2_ballistic_proof g F hF l m hm
 
-/-- **Theorem 1.2(3)**, the zero Drude weight (1.11), from the Abel quantiles (1.8) of
-Theorem 1.2(1): the current--current spectral measure gives no mass to the diagonal over `I_d`. -/
+/-- **Theorem 1.2(3)**, the zero Drude weight (1.11), with the limit (1.8) of Theorem 1.2(1) as a
+hypothesis: the current--current spectral measure gives no mass to the diagonal over `I_d`. -/
 theorem thm_1_2_3_drude (e₂ g : ℝ) (l : Fin d) (m : Measure (ℝ × ℝ))
     (hm : IsCurrentMeasure (d := d) g l m)
     (habel : ∀ F : ℝ → ℂ, IsFilter d e₂ F → F ≠ 0 → AbelQuantiles d g F) :

@@ -5,6 +5,14 @@ public import AndersonDiffusion.Proofs.Evolution
 public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.Tactic.Positivity
 
+/-!
+# Lemma 4.4(2): symmetry and subadditivity of `ψ_k`
+
+`ψ_k(-s) = ψ_k(s)` and `ψ_k(u + v) ≤ ψ_k(u) + ψ_k(v)`. This follows from
+`[W_k, U_{u+v}] = [W_k, U_u] U_v + U_u [W_k, U_v]`, the triangle inequality in `L²` and the shift
+invariance of Lemma 4.4(1).
+-/
+
 @[expose] public section
 
 noncomputable section

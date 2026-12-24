@@ -5,9 +5,11 @@ public import AndersonDiffusion.Proofs.Trace
 public import AndersonDiffusion.Proofs.Basic
 
 /-!
-# Bounded covariant random operators
-The functional calculus, evolution and resolvent enter the trace through
-their matrix elements, including when the potential has infinite support.
+# The operators of the model are bounded covariant random operators
+
+The evolution, `F(H)`, the resolvent, its imaginary part and the velocity have measurable entries
+and a deterministic norm bound, and they are covariant. So the trace per unit volume of Section 1.1
+is defined and cyclic on their products.
 -/
 
 @[expose] public section

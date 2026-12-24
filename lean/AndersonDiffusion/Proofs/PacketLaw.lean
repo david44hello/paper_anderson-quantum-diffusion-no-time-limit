@@ -7,11 +7,11 @@ public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 public import Mathlib.MeasureTheory.Measure.GiryMonad
 
 /-!
-# The quenched wavepacket law
+# The position law (1.4) of the wavepacket
 
-Unitarity identifies the total weight with the initial filtered mass. The law is
-measurable through its countably many weights, and its characteristic function
-is the normalized lattice sum at the rescaled frequency.
+`quenchedLaw` is a probability measure if the filtered vector does not vanish, and it depends
+measurably on the disorder. Its characteristic function is `Z_{T,k}` at `k = gξ/√T`, divided by the
+mass.
 -/
 
 @[expose] public section
@@ -94,8 +94,8 @@ private theorem norm_div_sub_div_le {m a : ℝ} (hm : 0 < m) (ha : dist m a < m 
     _ ≤ ‖w - z‖ + ‖z / m * ((m - a : ℝ) : ℂ)‖ := he ▸ norm_add_le _ _
     _ = _ := by rw [norm_mul, Complex.norm_real, dist_eq_norm]
 
-/-- Uniform convergence to a positive mass preserves convergence in mean after division.
-Only the eventual lower bound matters, so the early denominators may even vanish. -/
+/-- If random masses converge uniformly to `m > 0` and random functions converge to `z` in mean,
+then the quotients converge to `z/m` in mean. -/
 theorem tendsto_integral_norm_div {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     [IsFiniteMeasure μ] {M : ℕ → Ω → ℝ} {m : ℝ} {f : ℕ → Ω → ℂ} {z : ℂ}
     (hm : 0 < m) (hM : ∀ n, Measurable (M n))

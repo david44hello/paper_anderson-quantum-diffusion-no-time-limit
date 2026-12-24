@@ -6,12 +6,12 @@ public import AndersonDiffusion.Proofs.Annulus
 public import AndersonDiffusion.Proofs.Convergence
 
 /-!
-# Deterministic-time transport from diffusive quantiles
+# Tightness at deterministic times, for Theorem 1.2(2)
 
-Use the Cesàro quantiles to control all short times and to detect a
-frequency with a large displacement on a longer interval. If the phase
-commutator were small at the end of the short interval, subadditivity
-would propagate that small bound across the longer interval.
+The limit (1.9) for the Cesàro averages bounds `ψ_k(s)` for all times `s ≤ T` and all frequencies of
+order `1/√T`, by the subadditivity of Lemma 4.4. This gives the tightness of the position law at the
+time `T`. The limit (1.9) also gives a frequency of order `1/√T` at which the Cesàro average has
+spread.
 -/
 
 @[expose] public section
@@ -27,7 +27,8 @@ namespace Scale
 open Fields Spatial Averaged Annulus Set
 variable {g : ℝ} {F : ℝ → ℂ}
 
-/-- The upper Cesàro quantile gives uniform control at small frequencies. -/
+/-- For all large `T` one minus the characteristic function of the Cesàro average is small at all
+frequencies with `|k| √T ≤ r`. -/
 theorem mean_small (hd : 0 < d) (hF : IsTestFunction F) (hm : 0 < avgMass d g F)
     (hc : CesaroQuantiles d g F) {ε : ℝ} (he : 0 < ε) :
     ∃ r > 0, ∀ᶠ T : ℝ in atTop, ∀ k : Vec d, ‖k‖ * √T ≤ r → meanLoss g F T k ≤ ε := by
@@ -49,7 +50,8 @@ theorem mean_small (hd : 0 < d) (hF : IsTestFunction F) (hm : 0 < avgMass d g F)
     (mul_le_mul_of_nonneg_right hk (by positivity)) _)
     (mul_le_mul_of_nonneg_left htail zero_le_two)
 
-/-- The maximal short-time estimate in frequencies scaled by the observation time. -/
+/-- For all large `T` and all frequencies with `|k| √T ≤ r`, `ψ_k(s)` is small for all
+`s ∈ [0,T]`. -/
 theorem short_uniform (hd : 0 < d) (hF : IsTestFunction F) (hm : 0 < avgMass d g F)
     (hc : CesaroQuantiles d g F) {ε : ℝ} (he : 0 < ε) :
     ∃ r > 0, ∀ᶠ T : ℝ in atTop, ∀ k : Vec d, ‖k‖ * √T ≤ r →
@@ -75,8 +77,8 @@ theorem short_uniform (hd : 0 < d) (hF : IsTestFunction F) (hm : 0 < avgMass d g
     (Real.sqrt_le_sqrt (mul_le_mul_of_nonneg_left (hq k hscaled) (by positivity))) (by norm_num))
     (mul_le_mul_of_nonneg_left hku (mul_nonneg (by norm_num) (cost_nn _ _)))
 
-/-- A large fraction leaves a small ball in the Cesàro law. Thus at least
-one frequency in a fixed rescaled ball has a definite cosine deficit. -/
+/-- For all large `T` there is a frequency with `|k| √T ≤ L` at which the characteristic function of
+the Cesàro average differs from one by at least `β`. -/
 theorem mean_detects (hd : 0 < d) (hF : IsTestFunction F) (hm : 0 < avgMass d g F)
     (hc : CesaroQuantiles d g F) :
     ∃ L > 0, ∃ β > 0, ∀ᶠ T : ℝ in atTop, ∃ k : Vec d,
@@ -97,7 +99,8 @@ theorem mean_detects (hd : 0 < d) (hF : IsTestFunction F) (hm : 0 < avgMass d g 
   exact hβ'.not_ge (htail.trans (tail_le_of_deficit_le hp hs (R := r * √T)
     (by positivity) hd hβ.le (fun k hk => hbad k (low_frequency hr hT hk))))
 
-/-- Deterministic-time upper tightness. -/
+/-- The tightness in Theorem 1.2(2): at large times `T` there is little mass at distances larger
+than `R √T`, if `R` is large. -/
 theorem tight (hd : 0 < d) (hF : IsTestFunction F) (hm : 0 < avgMass d g F)
     (hc : CesaroQuantiles d g F) :
     ∀ ε > 0, ∃ R₀ > 0, ∀ R ≥ R₀, ∀ᶠ T in atTop,

@@ -21,12 +21,12 @@ public import Mathlib.Topology.MetricSpace.Thickening
 /-!
 # Elementary steps: scales, finite matrices, two integrals and the energy alignment
 
-* The choice of the stage and the scale ratios of the sweeps.
-* The decay of the first-exposure series, faster than every power of the disorder strength.
-* The resolvent identity and the Hilbert--Schmidt and rank bounds for `B ↦ B (1 - ζ B)⁻¹` on
-  Hermitian matrices, and the Cauchy--Schwarz bound for squared matrix entries.
-* The two Lorentzian integrals, the limit of the normalized eigenvalue `1 - m_τ`, and the exact
-  solution of `E + η r(E)/Im r(E) = E' + i η`.
+* The choice of the stage (2.1) and the scale ratios of the sweeps in Section 2.1.
+* The series of Lemma 2.2 decays faster than every power of the disorder strength.
+* The resolvent identity (2.10) and the bounds (2.11) for `B ↦ B (1 - ζ B)⁻¹` on Hermitian matrices,
+  and the Cauchy--Schwarz bound for the step from (2.12) to (2.13).
+* The two Lorentzian integrals in the proof of Proposition 3.3, the step to the limit (3.8), and the
+  solution of `E + η r(E)/Im r(E) = E' + i η` of Lemma 4.3.
 -/
 
 @[expose] public section
@@ -65,8 +65,8 @@ theorem eq_2_1_schedule_proof (s₀ η : ℝ) (n₀ : ℕ) (hη : 0 < η) (hηs 
   rw [heq]
   exact ⟨Nat.find_spec hex, key⟩
 
-/-- The scale ratios of the sweeps: `(s/4 + η)/(s + η) ∈ [1/4, 7/16]` if `η ≤ s/3`, and
-`η/(s + η) ∈ [1/4, 4/7]` if `η/s ∈ [1/3, 4/3]`. -/
+/-- The scale ratios of the sweeps, for `s, η > 0`: `(s/4 + η)/(s + η) ∈ [1/4, 7/16]` if `η ≤ s/3`, and `η/(s
++ η) ∈ [1/4, 4/7]` if `η/s ∈ [1/3, 4/3]`. -/
 theorem sweep_ratios_proof (s η : ℝ) (hs : 0 < s) (hη : 0 < η) :
     (η ≤ s / 3 → (s / 4 + η) / (s + η) ∈ Set.Icc (1 / 4 : ℝ) (7 / 16)) ∧
       (η / s ∈ Set.Icc (1 / 3 : ℝ) (4 / 3) → η / (s + η) ∈ Set.Icc (1 / 4 : ℝ) (4 / 7)) := by
@@ -79,7 +79,7 @@ theorem sweep_ratios_proof (s η : ℝ) (hs : 0 < s) (hη : 0 < η) :
   · have h2 := (div_le_iff₀ hs).1 h.2
     rw [div_le_iff₀ hsum]; linarith
 
-/-! ## The first-exposure series -/
+/-! ## The series of Lemma 2.2 -/
 
 /-- The stretched exponential beats every geometric sequence. -/
 theorem elementary_stretched_le (c : ℝ) (hc : 0 < c) (K : ℕ) :
@@ -109,7 +109,7 @@ theorem elementary_stretched_le (c : ℝ) (hc : 0 < c) (K : ℕ) :
         rw [← pow_mul, one_div, inv_pow, inv_div, add_mul, one_mul, pow_add]
         field_simp
 
-/-- The tail of the series is summable and bounded by a geometric term. -/
+/-- For `c > 0` the tail of the series is summable and bounded by a geometric term. -/
 theorem elementary_tail_le (c : ℝ) (hc : 0 < c) (K : ℕ) (hK : 1 ≤ K) :
     ∃ A > 0, ∀ n : ℕ,
       (Summable fun j : ℕ =>
@@ -143,8 +143,8 @@ theorem elementary_tail_le (c : ℝ) (hc : 0 < c) (K : ℕ) (hK : 1 ≤ K) :
     _ ≤ A * q ^ n * 1 := mul_le_mul_of_nonneg_left h1 (by positivity)
     _ = A * q ^ n := mul_one _
 
-/-- The bound `C ∑_{j > n₀} 2^j exp(-4^{cj})`, `4^{n₀} ≥ c₁/g²`, decays faster than every
-power of `g`. -/
+/-- For `c, c₁ > 0` the bound `C ∑_{j > n₀} 2^j exp(-4^{cj})`, `4^{n₀} ≥ c₁/g²`, decays faster than every
+power of `g` as `g → 0⁺`. -/
 theorem lemma_2_2_series_decay_proof (C c c₁ : ℝ) (hc : 0 < c) (hc₁ : 0 < c₁) (p : ℕ)
     (n₀ : ℝ → ℕ) (hn : ∀ g, 0 < g → g < 1 → c₁ / g ^ 2 ≤ 4 ^ n₀ g) :
     (∀ n : ℕ, Summable fun j : ℕ =>
@@ -256,7 +256,7 @@ theorem elementary_isUnit (ζ : ℂ) (hζ : 0 < ζ.im) (B : Matrix n n ℂ) (hB 
   have h3 : v - w = 0 := congrArg WithLp.ofLp (norm_eq_zero.1 h2)
   exact sub_eq_zero.1 h3
 
-/-- The vector `(1 - ζ B)⁻¹ x` solves `(1 - ζ B) v = x`. -/
+/-- For a Hermitian `B` and `Im ζ > 0` the vector `(1 - ζ B)⁻¹ x` solves `(1 - ζ B) v = x`. -/
 theorem elementary_solve (ζ : ℂ) (hζ : 0 < ζ.im) (B : Matrix n n ℂ) (hB : B.IsHermitian)
     (x : EuclideanSpace ℂ n) :
     toEuclideanCLM (n := n) (𝕜 := ℂ) (1 - ζ • B)⁻¹ x -
@@ -266,7 +266,7 @@ theorem elementary_solve (ζ : ℂ) (hζ : 0 < ζ.im) (B : Matrix n n ℂ) (hB :
     map_one, one_apply_eq_self]
 
 open scoped Matrix.Norms.L2Operator in
-/-- The operator norm bound `‖(1 - ζ B)⁻¹‖ ≤ |ζ|/Im ζ`. -/
+/-- The operator norm bound `‖(1 - ζ B)⁻¹‖ ≤ |ζ|/Im ζ`, for a Hermitian `B` and `Im ζ > 0`. -/
 theorem elementary_norm_inv_le (ζ : ℂ) (hζ : 0 < ζ.im) (B : Matrix n n ℂ) (hB : B.IsHermitian) :
     ‖(1 - ζ • B)⁻¹‖ ≤ ‖ζ‖ / ζ.im := by
   rw [cstar_norm_def]
@@ -278,7 +278,7 @@ theorem elementary_norm_inv_le (ζ : ℂ) (hζ : 0 < ζ.im) (B : Matrix n n ℂ)
   linarith
 
 open scoped Matrix.Norms.L2Operator in
-/-- The operator norm bound `‖B (1 - ζ B)⁻¹‖ ≤ 1/Im ζ`. -/
+/-- The operator norm bound `‖B (1 - ζ B)⁻¹‖ ≤ 1/Im ζ`, for a Hermitian `B` and `Im ζ > 0`. -/
 theorem elementary_norm_cayley_le (ζ : ℂ) (hζ : 0 < ζ.im) (B : Matrix n n ℂ)
     (hB : B.IsHermitian) : ‖cayley ζ B‖ ≤ 1 / ζ.im := by
   rw [cstar_norm_def]
@@ -294,7 +294,8 @@ theorem elementary_norm_cayley_le (ζ : ℂ) (hζ : 0 < ζ.im) (B : Matrix n n �
 
 end Matrices
 
-/-- The resolvent identity: `f_ζ(B) - f_ζ(C) = (1 - ζB)⁻¹ (B - C) (1 - ζC)⁻¹`. -/
+/-- The resolvent identity, for Hermitian `B`, `C` and `Im ζ > 0`: `f_ζ(B) - f_ζ(C) = (1 - ζB)⁻¹ (B - C) (1 -
+ζC)⁻¹`. -/
 theorem eq_2_10_proof {n : Type*} [Fintype n] [DecidableEq n] (ζ : ℂ) (hζ : 0 < ζ.im)
     (B C : Matrix n n ℂ) (hB : B.IsHermitian) (hC : C.IsHermitian) :
     cayley ζ B - cayley ζ C = (1 - ζ • B)⁻¹ * (B - C) * (1 - ζ • C)⁻¹ := by
@@ -381,7 +382,8 @@ theorem elementary_hsSq_le_rank (M : Matrix n n ℂ) : hsSq M ≤ ‖M‖ ^ 2 * 
 end Matrices
 
 open scoped Matrix.Norms.L2Operator in
-/-- The Hilbert--Schmidt and rank bounds for the differences of `f_ζ`, with explicit constants. -/
+/-- The Hilbert--Schmidt and rank bounds for the differences of `f_ζ`, with explicit constants, for Hermitian
+matrices and `Im ζ > 0`. -/
 theorem eq_2_11_proof {n : Type*} [Fintype n] [DecidableEq n] (ζ : ℂ) (hζ : 0 < ζ.im)
     (B C : Matrix n n ℂ) (hB : B.IsHermitian) (hC : C.IsHermitian) :
     hsSq (cayley ζ B - cayley ζ C) ≤ (‖ζ‖ / ζ.im) ^ 4 * hsSq (B - C) ∧
@@ -495,7 +497,7 @@ theorem prop_3_3_lorentzian_proof (γ : ℝ) (hγ : 0 < γ) :
     field_simp
     ring
 
-/-- If `τ → 0⁺` and `(1 - f)/τ → D`, then `1 - m_τ → 1/(1 + D)`. -/
+/-- If `τ → 0⁺` and `(1 - f)/τ → D` with `D ≥ 0`, then `1 - m_τ → 1/(1 + D)`. -/
 theorem eq_3_8_step_proof {ι : Type*} {u : Filter ι} (τ f : ι → ℝ) (D : ℝ) (hD : 0 ≤ D)
     (hτpos : ∀ᶠ i in u, 0 < τ i) (hτ : Tendsto τ u (𝓝 0))
     (hf : Tendsto (fun i => (1 - f i) / τ i) u (𝓝 D)) :

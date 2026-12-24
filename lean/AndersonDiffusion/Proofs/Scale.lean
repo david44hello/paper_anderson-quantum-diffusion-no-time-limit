@@ -6,10 +6,12 @@ public import AndersonDiffusion.Proofs.Spatial
 public import AndersonDiffusion.Proofs.Averaged
 
 /-!
-# Fourier estimates on the diffusive scale
+# The characteristic functions of the averaged laws on the diffusive scale
 
-The finite time average suffices for the recurrence argument. Keeping the
-time interval finite avoids a cutoff of the exponentially weighted tail.
+For the position law at one time and for its Cesàro average, one minus the characteristic function
+is small if and only if `ψ_k` is small, up to terms of order `|k|`. With the subadditivity of
+Lemma 4.4 this controls all times up to `T` by the Cesàro average over `[0, 2T]`. The proof of
+Theorem 1.2(2) uses it.
 -/
 
 @[expose] public section
@@ -59,7 +61,8 @@ theorem small_positive {f : ℝ → ℝ} (hc : Continuous f) {ε : ℝ} (hε : f
     hc.continuousWithinAt.eventually (gt_mem_nhds hε)
   exact ((eventually_mem_nhdsWithin (a := (0:ℝ)) (s := Ioi 0)).and he).exists
 
-/-- A small loss at one time forces the phase commutator to be small there. -/
+/-- If `|k|` is small and the characteristic function of the position law at the time `t` is close
+to one at `k`, then `ψ_k(t)` is small. -/
 theorem small_psi (hF : IsTestFunction F) (hm : 0 < avgMass d g F)
     {ε : ℝ} (hε : 0 < ε) :
     ∃ b > 0, ∀ (t : ℝ) (k : Vec d), ‖k‖ ≤ b → loss g F t k ≤ b →
@@ -75,7 +78,8 @@ theorem small_psi (hF : IsTestFunction F) (hm : 0 < avgMass d g F)
     (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hl hm.le) zero_le_two))
     (mul_le_mul_of_nonneg_left hk (cost_nn d F))
 
-/-- Conversely the phase commutator controls the loss. -/
+/-- If `|k|` and `ψ_k(t)` are small, then the characteristic function of the position law at the
+time `t` is close to one at `k`. -/
 theorem small_loss (hF : IsTestFunction F) (hm : 0 < avgMass d g F)
     {ε : ℝ} (hε : 0 < ε) :
     ∃ b > 0, ∀ (t : ℝ) (k : Vec d), ‖k‖ ≤ b → phaseSeminorm g F k t ≤ b →

@@ -7,11 +7,11 @@ public import AndersonDiffusion.Proofs.LaplaceRecovery
 public import AndersonDiffusion.Proofs.Convergence
 
 /-!
-# Recovery of the characteristic function at deterministic times
+# Equicontinuity in time, Step 2 of the proof of Theorem 1.1
 
-Taking the normalized Laplace transforms at the displayed frequency and
-at zero first controls the average phase gap. The short-time estimate
-then bounds the oscillation uniformly on a right neighbourhood of time one.
+The Laplace limits (4.4) at the given frequency and at zero control the average phase gap. The
+bounds of Lemma 4.4(4) and (5) then bound the change of the characteristic function on a time
+interval `[1, 1+δ]`, uniformly for all large `n`.
 -/
 
 @[expose] public section

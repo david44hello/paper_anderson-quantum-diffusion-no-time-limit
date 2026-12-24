@@ -1,15 +1,17 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import AndersonDiffusion.Defs.Inputs
+public import AndersonDiffusion.Defs.Steps
 public import AndersonDiffusion.Proofs.Elementary
 public import AndersonDiffusion.Proofs.Random
+public import AndersonDiffusion.Shells.Align
 
 /-!
-# Uniform resolvent row convergence at physical energies
+# The resolvent rows at the energies `E + iη`, in Step 1 of the proof of Theorem 1.1
 
-Align the spectral parameter, then use uniform continuity on the closed band
-to return the deterministic limit to the original energy.
+The limit (3.11) is at the complex energies `E + η r_free(E)`. By the change of the energy as in
+Lemma 4.3 it gives the limit of the rows at `E + iη`, uniformly for `E` in the support of the
+filter.
 -/
 
 @[expose] public section
@@ -20,7 +22,8 @@ open MeasureTheory Filter Topology
 
 variable {d : ℕ}
 
-/-- Measurability in the disorder at a fixed nonreal spectral parameter. -/
+/-- The phase sum of the squared row at a nonreal energy is a measurable function of the
+disorder. -/
 theorem measurable_row (g : ℝ) (k : Vec d) {z : ℂ} (hz : z.im ≠ 0) :
     Measurable fun ω : Disorder d => ∑' x : Site d,
       Complex.exp (Complex.I * (dotSite k x : ℂ)) *
@@ -29,7 +32,7 @@ theorem measurable_row (g : ℝ) (k : Vec d) {z : ℂ} (hz : z.im ≠ 0) :
   exact Complex.continuous_ofReal.measurable.comp
     (((random_resolventOp d g hz).1.1 0 x).norm.pow_const 2)
 
-/-- The row is dominated by the squared norm of the corresponding column. -/
+/-- For `Im z ≠ 0` the phase sum of the squared row of `G(z)` is integrable over the disorder. -/
 theorem integrable_row (g : ℝ) (k : Vec d) {z : ℂ} (hz : z.im ≠ 0) :
     Integrable (fun ω : Disorder d => ∑' x : Site d,
       Complex.exp (Complex.I * (dotSite k x : ℂ)) *
@@ -48,7 +51,8 @@ theorem integrable_row (g : ℝ) (k : Vec d) {z : ℂ} (hz : z.im ≠ 0) :
   rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (sq_nonneg _), green_symm g ω z hz]
   exact mul_le_of_le_one_left (sq_nonneg _) (norm_phase_le k x)
 
-/-- Rescaling the row adds the deterministic change of target to the error bound. -/
+/-- For `ρ ≥ 0` the mean distance of `ρ f` from `c` is at most `ρ` times the mean distance of `f` from `b`,
+plus `|ρ b - c|`. -/
 private theorem rescale {f : Disorder d → ℂ} (hf : Integrable f (disorder d))
     {ρ : ℝ} (hρ : 0 ≤ ρ) (b c : ℝ) :
     (∫ ω, ‖(ρ : ℂ) * f ω - (c : ℂ)‖ ∂disorder d) ≤
@@ -68,8 +72,8 @@ private theorem rescale {f : Disorder d → ℂ} (hf : Integrable f (disorder d)
       rw [integral_add (hi.const_mul ρ) (integrable_const _), integral_const_mul]
       simp
 
-/-- The time hypothesis gives a positive physical imaginary part smaller than
-any fixed multiple of the squared coupling. -/
+/-- For `α, β > 0`: if `T n * g n ^ 2 → ∞`, then for all large `n` the height `α / (2 T n)` is positive and
+smaller than `β g n ^ 2`. -/
 private theorem small_scale {g T : ℕ → ℝ}
     (hT : Tendsto (fun n => T n * g n ^ 2) atTop atTop)
     {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) :
@@ -80,15 +84,14 @@ private theorem small_scale {g T : ℕ → ℝ}
   refine ⟨ht, by positivity, (div_lt_iff₀ (by positivity)).2 ?_⟩
   exact ((div_lt_iff₀ (by positivity : 0 < 2 * β)).1 hn).trans_eq (by ring)
 
-/-- The two normalizations of the wave vector agree exactly. -/
+/-- The wave vector of (3.11) at the damping `α/(2tp)` is `g ξ / √t`. -/
 private theorem frequency {α t p : ℝ} (hα : 0 < α) (ht : 0 < t) (hp : 0 < p) (g : ℝ) :
     g * √(2 * (α / (2 * t) / p) * p / α) = g / √t := by
   rw [show 2 * (α / (2 * t) / p) * p / α = t⁻¹ by field_simp, Real.sqrt_inv, div_eq_mul_inv]
 
 set_option linter.unusedVariables false in
-/-- Uniform convergence in disorder mean at the physical spectral parameter,
-for energies in the support of the filter. The dimension and band parameter
-restrictions are retained to match the Laplace limit hypotheses. -/
+/-- The phase sum of the row at `E + iη`, `η = α/(2T n)`, times `η/π`, converges in mean to
+`ρ₀(E) / (1 + D₀(E)|ξ|²/α)`, uniformly for `E` in the support of the filter. -/
 theorem uniform_row_limit (hd : 3 ≤ d) (e₂ : ℝ) (he₂ : e₂ ∈ Set.Ioo (0 : ℝ) (1 / 100))
     (hshell : ShellRegularity d e₂) (hrow : PhysicalRowLimit d e₂) (F : ℝ → ℂ)
     (hF : IsFilter d e₂ F) (g T : ℕ → ℝ) (hgpos : ∀ n, 0 < g n) (hg : Tendsto g atTop (𝓝 0))
@@ -109,12 +112,11 @@ theorem uniform_row_limit (hd : 3 ≤ d) (e₂ : ℝ) (he₂ : e₂ ∈ Set.Ioo 
   have hpos (E : ℝ) (hE : E ∈ O) : 0 < (rFree d E).im := by
     rw [(hp E hE).1]
     exact mul_pos Real.pi_pos (hp E hE).2
-  obtain ⟨ηs, hηs, C, hC, _, _, halign⟩ :=
-    lemma_4_3_proof (rFree d) (tsupport F) (band d e₂) O hF.compact hopen hF.support
-      hc hO hsub (hr.of_le (by simp)) hpos
+  obtain ⟨ηs, hηs, C, hC, halign⟩ :=
+    Shells.align_energy (rFree d) (tsupport F) (band d e₂) O hF.compact hopen hF.support hc hsub hr hpos
   -- On the closed band the imaginary part stays positive and the density is bounded.
   have him : ContinuousOn (fun E => (rFree d E).im) O :=
-    Complex.continuous_im.comp_continuousOn hr.continuousOn
+    Complex.continuous_im.comp_continuousOn hr
   obtain ⟨p₀, hp₀, hpmin⟩ := hc.exists_forall_le' (him.mono hsub)
     (fun E hE => hpos E (hsub hE))
   have hρ : ContinuousOn (rho0 d) O := by
@@ -132,7 +134,7 @@ theorem uniform_row_limit (hd : 3 ≤ d) (e₂ : ℝ) (he₂ : e₂ ∈ Set.Ioo 
   obtain ⟨δ, hδ, hosc⟩ := Metric.uniformContinuousOn_iff.1
     (hc.uniformContinuousOn_of_continuous (hL.mono hsub)) (ε / 2) (by positivity)
   obtain ⟨κ, hκ, hlim⟩ := hrow (ε / 2 / B) (by positivity) ‖ξ‖ α α hα
-  -- All smallness conditions are chosen before the physical energy.
+  -- All smallness conditions are chosen before the energy.
   let β := min (min ηs (δ / C)) (κ * p₀)
   have hβ : 0 < β := by unfold β; positivity
   filter_upwards [small_scale hT hα hβ, hg.eventually (gt_mem_nhds hκ),
@@ -143,8 +145,7 @@ theorem uniform_row_limit (hd : 3 ≤ d) (e₂ : ℝ) (he₂ : e₂ ∈ Set.Ioo 
   have hηβ : η < β := hsmall.trans_le
     (mul_le_of_le_one_right hβ.le (pow_le_one₀ (hgpos n).le hg1.le))
   have hsize := lt_min_iff.mp (lt_min_iff.mp hηβ).1
-  obtain ⟨⟨E, ⟨hE, heq⟩, _⟩, hspec⟩ := halign η hη hsize.1.le E' hE'
-  obtain ⟨hz, hdist, _⟩ := hspec E hE heq
+  obtain ⟨E, hE, hz, hdist⟩ := halign η hη hsize.1.le E' hE'
   have hEc : E ∈ closure (band d e₂) := subset_closure hE
   have hEO := hsub hEc
   have hpE := hpos E hEO
@@ -157,7 +158,7 @@ theorem uniform_row_limit (hd : 3 ≤ d) (e₂ : ℝ) (he₂ : e₂ ∈ Set.Ioo 
         exact mul_le_mul_of_nonneg_right ((min_le_right _ _).trans
           (mul_le_mul_of_nonneg_left (hpmin E hEc) hκ.le)) (sq_nonneg _)
       _ = _ := by ring
-  have hest := hlim (g n) θ E α ξ (hgpos n) hgκ (div_pos hη hpE) hθ hEc
+  have hest := hlim (g n) θ E α ξ (hgpos n) hgκ (div_pos hη hpE) hθ hE
     le_rfl le_rfl le_rfl
   have hk : g n * √(2 * θ * (rFree d E).im / α) = g n / √(T n) :=
     frequency hα ht hpE (g n)

@@ -6,7 +6,13 @@ public import AndersonDiffusion.Proofs.Plancherel
 public import AndersonDiffusion.Proofs.RowAlignment
 public import AndersonDiffusion.Proofs.SpectralTransfer
 
-/-! # The weak-disorder Laplace limit at physical energy -/
+/-!
+# The Laplace limit (4.4), Step 1 of the proof of Theorem 1.1
+
+The filter replacement (4.2) writes the Laplace transform of `Z_{τT,k}` as an energy integral of the
+resolvent rows, and the limit (3.11) gives the limit of the rows. The regularity of the energy
+shells and (3.11) are hypotheses of `eq_4_4_laplace_proof`.
+-/
 
 @[expose] public section
 

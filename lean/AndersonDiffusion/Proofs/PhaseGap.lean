@@ -4,7 +4,13 @@ module
 public import AndersonDiffusion.Proofs.Equicontinuity
 public import AndersonDiffusion.Proofs.FilterBounds
 
-/-! # Mean phase displacement and the tracial commutator -/
+/-!
+# The mean phase gap and the seminorm `ψ_k`
+
+Twice the mean gap `𝔼[Z_{u,0} - Re Z_{u,k}]` is `𝔼‖(W_k - 1) U_u F(H) e₀‖²`, and the square root of
+this number differs from `ψ_k(u)` by at most `C_F^{(2)} |k|`, by Lemma 4.1(2). This is used in
+Lemma 4.4(5) and in Section 6.
+-/
 
 @[expose] public section
 

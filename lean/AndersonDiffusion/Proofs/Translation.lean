@@ -6,6 +6,14 @@ public import AndersonDiffusion.Defs.Model
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute
 
+/-!
+# The operators of the model are covariant
+
+The Hamiltonian and its evolution are covariant under translations of the disorder, and the
+commutator of the evolution with the phase `W_k` is covariant up to the factor `exp(i k·a)`. The
+proof of Lemma 4.4(1) uses this.
+-/
+
 @[expose] public section
 
 noncomputable section

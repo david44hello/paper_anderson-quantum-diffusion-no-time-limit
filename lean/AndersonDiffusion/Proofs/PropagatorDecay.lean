@@ -12,11 +12,11 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Real
 /-!
 # Exponential decay of the Green function and the second derivative of the free symbol
 
-* `prop_3_4_2_decay`: the column `x ↦ G(z)_{x0}` of the resolvent, weighted by `exp(κ|x|₁)` with
-  `κ = min(1, Im z/(8d))`, has `ℓ²` norm at most `2/Im z`. The proof multiplies the column by the
-  bounded weight `exp(κ min(|x|₁, M))`. The weighted column solves the resolvent equation up to a
-  hopping error of norm at most `4dκ ≤ Im z/2`. Then `M → ∞`.
-* `prop_3_3_second_derivative`: the second derivative at `0` of
+* `prop_3_4_2_decay_proof`, for Proposition 3.4(2): the column `x ↦ G(z)_{x0}` of the resolvent,
+  weighted by `exp(κ|x|₁)` with `κ = min(1, Im z/(8d))`, has `ℓ²` norm at most `2/Im z`. The proof
+  multiplies the column by the bounded weight `exp(κ min(|x|₁, M))`. The weighted column solves the
+  resolvent equation up to a hopping error of norm at most `4dκ ≤ Im z/2`. Then `M → ∞`.
+* `prop_3_3_second_derivative_proof`, for Proposition 3.3: the second derivative at `0` of
   `k ↦ ∫ R(q) conj R(q - k) dq/(2π)ᵈ`. The translation invariance of the periodic integral moves
   one of the two derivatives to the other factor.
 -/
@@ -49,7 +49,7 @@ theorem propagatordecay_sum_apply (ψ : Fin d → State d) (x : Site d) :
     (∑ j, ψ j : State d) x = ∑ j, ψ j x := by
   rw [lp.coeFn_sum, Finset.sum_apply]
 
-/-- The equation `(H - z) G(z) e₀ = e₀` at each site. -/
+/-- The equation `(H - z) G(z) e₀ = e₀` at each site, for `Im z > 0`. -/
 theorem propagatordecay_column_eq (g : ℝ) (ω : Disorder d) {z : ℂ} (hz : 0 < z.im) (x : Site d) :
     -∑ j, (green (hamiltonian g ω) z (x + unitSite j) 0 +
         green (hamiltonian g ω) z (x - unitSite j) 0) +
@@ -170,7 +170,7 @@ theorem propagatordecay_siteNormOne_sub (x y : Site d) :
 theorem propagatordecay_siteNormOne_neg (x : Site d) : siteNormOne (-x) = siteNormOne x := by
   simp [siteNormOne]
 
-/-- The truncated weight changes by at most the relative amount `2κ` between neighbours. -/
+/-- For `0 ≤ κ ≤ 1` the truncated weight changes by at most the relative amount `2κ` between neighbours. -/
 theorem propagatordecay_weight_step {κ : ℝ} (hκ : 0 ≤ κ) (hκ1 : κ ≤ 1) (M : ℝ) {x y : Site d}
     (h : siteNormOne (y - x) ≤ 1) :
     |Real.exp (κ * min (siteNormOne x) M) - Real.exp (κ * min (siteNormOne y) M)| ≤
@@ -226,9 +226,9 @@ theorem propagatordecay_finset_bound (hd : 0 < d) (g : ℝ) (ω : Disorder d) {z
   rw [← norm_sq_eq_tsum]
   exact pow_le_pow_left₀ (norm_nonneg _) hφn 2
 
-/-- The deterministic off-diagonal decay in the proof of Proposition 3.4(2): with
-`κ₀ = min(1, Im z/(8d))`, `∑ₓ exp(2κ₀|x|₁) |G(z)_{x0}|² ≤ (2/Im z)²`, and the mass outside the
-ball of radius `R` is at most `4 (Im z)⁻² exp(-2κ₀R)`. -/
+/-- The deterministic off-diagonal decay in the proof of Proposition 3.4(2), for `d ≥ 1` and `Im z > 0`: with
+`κ₀ = min(1, Im z/(8d))`, `∑ₓ exp(2κ₀|x|₁) |G(z)_{x0}|² ≤ (2/Im z)²`, and the mass outside the ball of radius
+`R` is at most `4 (Im z)⁻² exp(-2κ₀R)`. -/
 theorem prop_3_4_2_decay_proof (hd : 0 < d) (g : ℝ) (ω : Disorder d) (z : ℂ) (hz : 0 < z.im)
     (R : ℝ) :
     (Summable fun x : Site d => Real.exp (2 * min 1 (z.im / (8 * d)) * siteNormOne x) *

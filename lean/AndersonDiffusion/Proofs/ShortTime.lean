@@ -4,7 +4,13 @@ module
 public import AndersonDiffusion.Proofs.PhaseGap
 public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 
-/-! # Short-time bounds by the Cesàro and Laplace averages -/
+/-!
+# Lemma 4.4(5): the Laplace bound (4.3)
+
+The averaging bound of Lemma 4.4(3) and the Cauchy--Schwarz inequality bound `ψ_k(s)`, `0 ≤ s ≤ h`,
+by the mean phase gap over `[0, 2h]`. The weight `exp(-2ηu)` with `η = 1/(2h)` is at least `e⁻²`
+there, which gives the Laplace average in (4.3).
+-/
 
 @[expose] public section
 

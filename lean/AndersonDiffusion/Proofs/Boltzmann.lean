@@ -10,13 +10,13 @@ public import Mathlib.Topology.Instances.Matrix
 /-!
 # The telescoped Boltzmann generator and the algebra of the local recovery
 
-* the normalization, reality, evenness and the bound of the symbol `F̂₀` on the momentum grid;
-* the affine recursion of nonnegative forms with multiplicative errors;
-* the kernel `Q = ∑_{r ≥ 1} τ (1 - τ)^{r-1} F₀^r`, its resolvent identity
-  `Q = τ F₀ + (1 - τ) F₀ Q`, the inversion of the reference form and the eigenvalues `m_τ`;
-* the row identity of the Ward Laplacian;
-* the matrix identities for the local recovery and for the change of damping, and the comparison
-  of Hilbert--Schmidt norms under `-D ≤ B ≤ D`.
+* Section 3: the normalization of the symbol `F̂₀` of (3.1) on the momentum grid, and the affine
+  recursion of nonnegative forms with multiplicative errors, for Lemma 3.2(1).
+* Lemma 3.2(2) and (3): the kernel `Q = ∑_{r ≥ 1} τ (1 - τ)^{r-1} F₀^r`, its resolvent identity
+  `Q = τ F₀ + (1 - τ) F₀ Q`, the inversion of the reference form and the eigenvalues `m_τ`.
+* The row identity (3.9) of the Ward Laplacian.
+* Section 5: the matrix identities for the local recovery and for the change of damping, and the
+  comparison of Hilbert--Schmidt norms under `-D ≤ B ≤ D`.
 -/
 
 @[expose] public section
@@ -57,7 +57,7 @@ theorem boltzmann_gridPropagator_im {L : ℕ} (E t₀ : ℝ) (r : ℂ) (n : Fin 
   rw [Complex.inv_im, norm_inv, inv_pow, ← Complex.normSq_eq_norm_sq]
   simp [div_eq_mul_inv]
 
-/-- The normalization `(t₀/N) ∑_q |R(q)|² = 1` at the fixed point. -/
+/-- The normalization `(t₀/N) ∑_q |R(q)|² = 1` at a fixed point `r` with `Im r > 0`. -/
 theorem boltzmann_sum_sq {L : ℕ} [NeZero L] (E t₀ : ℝ) (r : ℂ) (hr : 0 < r.im)
     (hfix : r = (∑ q : Fin d → ZMod L, gridPropagator E t₀ r q) / (L : ℂ) ^ d) :
     t₀ / (L : ℝ) ^ d * ∑ q : Fin d → ZMod L, ‖gridPropagator E t₀ r q‖ ^ 2 = 1 := by
@@ -89,7 +89,8 @@ theorem boltzmann_gridSymbol_conj {L : ℕ} [NeZero L] (E t₀ : ℝ) (r : ℂ) 
   · refine Fintype.sum_equiv (Equiv.subRight k) _ _ fun q => ?_
     simp [mul_comm]
 
-/-- The normalization of the symbol: `F̂₀(0) = 1`, and `F̂₀` is real, even and bounded by one. -/
+/-- The normalization of the symbol, for `t₀ > 0` and at a fixed point `r` with `Im r > 0`: `F̂₀(0) = 1`, and
+`F̂₀` is real, even and bounded by one. -/
 theorem eq_3_1_symbol_proof {L : ℕ} [NeZero L] (E t₀ : ℝ) (r : ℂ) (ht : 0 < t₀) (hr : 0 < r.im)
     (hfix : r = (∑ q : Fin d → ZMod L, gridPropagator E t₀ r q) / (L : ℂ) ^ d)
     (k : Fin d → ZMod L) :
@@ -133,9 +134,10 @@ theorem eq_3_1_symbol_proof {L : ℕ} [NeZero L] (E t₀ : ℝ) (r : ℂ) (ht : 
 
 /-! ## The affine recursion -/
 
-/-- The affine recursion: if each stage changes a nonnegative form by the affine update with ratio
-`θ` up to the factors `1 ± ε`, and the diagonal terms are `b` up to the factors `1 ± ρ`, then the
-final value is `τ X₀ + (1 - τ) b` up to the product of the factors. -/
+/-- The affine recursion, for `X₀ ≥ 0`, `b ≥ 0`, ratios `θ` in `[0,1]` and `ε`, `ρ` in `[0,1)`: if each stage
+changes the form by the affine update with ratio `θ` up to the factors `1 ± ε`, and the diagonal terms are `b`
+up to the factors `1 ± ρ`, then the final value is `τ X₀ + (1 - τ) b` up to the product of the factors, where
+`τ` is the product of the ratios. -/
 theorem lemma_3_2_1_recursion_proof (X B θ ε : ℕ → ℝ) (b ρ : ℝ) (M : ℕ) (hX : 0 ≤ X 0)
     (hb : 0 ≤ b)
     (hρ : ρ ∈ Set.Ico (0 : ℝ) 1) (hθ : ∀ n, θ n ∈ Set.Icc (0 : ℝ) 1)
@@ -253,9 +255,9 @@ theorem boltzmann_pow_row {F₀ : Matrix n n ℝ} (hrow : ∀ i, ∑ j, F₀ i j
 
 end Kernel
 
-/-- For a symmetric doubly stochastic `F₀` and the neutral inverse `X₀` of `D₀ = p²(1 - F₀)`, the
-reference form `τ X₀ + (1 - τ) p⁻²` is inverted on neutral charges by `p²(1 - Q)`, where
-`Q = ∑_{r ≥ 1} τ(1 - τ)^{r-1} F₀^r` is symmetric and doubly stochastic. -/
+/-- Let `p > 0` and `0 < τ ≤ 1`. For a symmetric doubly stochastic `F₀` and the neutral inverse `X₀` of `D₀ =
+p²(1 - F₀)`, the reference form `τ X₀ + (1 - τ) p⁻²` is inverted on neutral charges by `p²(1 - Q)`, where `Q =
+∑_{r ≥ 1} τ(1 - τ)^{r-1} F₀^r` is symmetric and doubly stochastic. -/
 theorem lemma_3_2_2_proof {n : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
     (F₀ X₀ : Matrix n n ℝ) (p τ : ℝ) (hp : 0 < p) (hτ : τ ∈ Set.Ioc (0 : ℝ) 1) (hsymm : F₀.IsSymm)
     (hpos : ∀ i j, 0 ≤ F₀ i j) (hrow : ∀ i, ∑ j, F₀ i j = 1)
@@ -324,9 +326,9 @@ theorem lemma_3_2_2_proof {n : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
           rw [← mul_assoc, hkey, mul_assoc]
       _ = G := by rw [hinv, mul_one]
 
-/-- An eigenvector of the one-step kernel `F₀` with eigenvalue `f` is an eigenvector of
-`p²(1 - Q)` with eigenvalue `p² m_τ(f)`; moreover `m_τ ∈ [0,2]` and
-`1 - m_τ = τ f / (1 - (1 - τ) f)`. -/
+/-- Let `0 < τ ≤ 1` and `Q = ∑_{r ≥ 1} τ(1 - τ)^{r-1} F₀^r`. An eigenvector of the one-step kernel `F₀` with
+eigenvalue `f ∈ [-1,1]` is an eigenvector of `p²(1 - Q)` with eigenvalue `p² m_τ(f)`; moreover `m_τ(f) ∈
+[0,2]` and `1 - m_τ(f) = τ f / (1 - (1 - τ) f)`. -/
 theorem lemma_3_2_3_proof {n : Type*} [Fintype n] [DecidableEq n] (F₀ Q : Matrix n n ℝ) (p τ f : ℝ)
     (ψ : n → ℂ) (hτ : τ ∈ Set.Ioc (0 : ℝ) 1) (hf : f ∈ Set.Icc (-1 : ℝ) 1)
     (hQ : HasSum (fun r : ℕ => (τ * (1 - τ) ^ r) • F₀ ^ (r + 1)) Q)
@@ -376,9 +378,9 @@ theorem lemma_3_2_3_proof {n : Type*} [Fintype n] [DecidableEq n] (F₀ Q : Matr
 
 /-! ## The row identity of the Ward Laplacian -/
 
-/-- The row identity: if `F p = q`, then each row `Fᵢⱼ pⱼ/qᵢ` is a probability law, and for
-unimodular `χ` the Ward Laplacian satisfies `(D χ)ᵢ = pᵢ qᵢ χᵢ (1 - φᵢ)`,
-`φᵢ = ∑ⱼ (Fᵢⱼ pⱼ/qᵢ) χⱼ/χᵢ`. -/
+/-- The row identity, for positive `p`, `q` and entries `Fᵢⱼ ≥ 0`: if `F p = q`, then each row `Fᵢⱼ pⱼ/qᵢ` is
+a probability law, and for unimodular `χ` the Ward Laplacian satisfies `(D χ)ᵢ = pᵢ qᵢ χᵢ (1 - φᵢ)`, `φᵢ = ∑ⱼ
+(Fᵢⱼ pⱼ/qᵢ) χⱼ/χᵢ`. -/
 theorem eq_3_9_proof {n : Type*} [Fintype n] [DecidableEq n] (p q : n → ℝ) (F : Matrix n n ℝ)
     (hp : ∀ i, 0 < p i) (hq : ∀ i, 0 < q i) (hF : ∀ i j, 0 ≤ F i j) (hward : F *ᵥ p = q)
     (χ : n → ℂ) (hχ : ∀ i, ‖χ i‖ = 1) (i : n) :
@@ -435,8 +437,8 @@ theorem boltzmann_isUnit_det {n : Type*} [Fintype n] [DecidableEq n] {Y : Matrix
   rw [← h1, det_mul] at h3
   exact isUnit_of_mul_isUnit_right h3
 
-/-- The change of damping: with `Y = L B_A L*`, `U = L* L` and `C = B_A (1 - i U B_A)⁻¹`,
-`f_i(Y) = L C L*` and `Im C = C* U C`. -/
+/-- The change of damping, for a Hermitian `B_A`: with `Y = L B_A L*`, `U = L* L` and `C = B_A (1 - i U
+B_A)⁻¹`, `f_i(Y) = L C L*` and `Im C = C* U C`. -/
 theorem prop_5_4_damping_proof {n a : Type*} [Fintype n] [DecidableEq n] [Fintype a]
     [DecidableEq a] (BA : Matrix a a ℂ) (L : Matrix n a ℂ) (hB : BA.IsHermitian) :
     cayley Complex.I (L * BA * Lᴴ) =

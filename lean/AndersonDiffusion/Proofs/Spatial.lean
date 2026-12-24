@@ -6,10 +6,11 @@ public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 /-!
-# Fourier estimates for probability weights on the lattice
+# Characteristic functions of probability weights on the lattice
 
-The cosine deficit controls the mass outside a cube by averaging along coordinate
-directions. Conversely a tail bound controls the deficit at small frequencies.
+If one minus the characteristic function is small in a ball of frequencies, there is little mass
+outside a cube, which is a form of the bound (4.5). Conversely, little mass outside a ball makes it
+small at small frequencies. Section 6 uses both.
 -/
 
 @[expose] public section
@@ -37,7 +38,7 @@ theorem dotSite_eq_inner (k : Vec d) (x : Site d) :
     dotSite k x = ⟪k, sitePoint x⟫_ℝ := by
   simp only [dotSite, PiLp.inner_apply, Real.inner_apply, sitePoint]
 
-/-- One minus the real part of the characteristic function. -/
+/-- One minus the real part of the characteristic function of a probability law `p` on the sites. -/
 noncomputable def deficit (p : Site d → ℝ) (k : Vec d) : ℝ :=
   1 - ∑' x, Real.cos (dotSite k x) * p x
 
@@ -95,7 +96,7 @@ theorem deficit_le_tail (hp : ∀ x, 0 ≤ p x) (hs : HasSum p 1) (k : Vec d)
   refine deficit_le_of_tail hp hs k _ (by positivity) fun x hx => ?_
   exact (norm_sitePoint_le x).trans (mul_le_mul_of_nonneg_left (le_of_not_gt hx) (by positivity))
 
-/-- Averaging over a unit interval detects every frequency of magnitude at least two. -/
+/-- The average of `1 - cos(tu)` over `0 ≤ t ≤ 1` is at least `1/2` if `|u| ≥ 2`. -/
 private theorem half_le_integral_one_sub_cos {u : ℝ} (hu : 2 ≤ |u|) :
     1 / 2 ≤ ∫ t in (0 : ℝ)..1, 1 - Real.cos (t * u) := by
   have hu' : 0 < |u| := lt_of_lt_of_le zero_lt_two hu
@@ -113,7 +114,8 @@ private theorem half_le_integral_one_sub_cos {u : ℝ} (hu : 2 ≤ |u|) :
 private noncomputable def coordAverage (R : ℝ) (j : Fin d) (x : Site d) : ℝ :=
   ∫ t in (0 : ℝ)..1, 1 - Real.cos (t * (2 / R * (x j : ℝ)))
 
-/-- Average along one coordinate, keeping the sum over sites finite. -/
+/-- The average along one coordinate direction, summed over a finite set of sites with the weights
+`p`, is at most `c`. -/
 private theorem sum_coordAverage_le (hp : ∀ x, 0 ≤ p x) (hs : HasSum p 1)
     {R c : ℝ} (hR : 0 < R) (h : ∀ k : Vec d, ‖k‖ ≤ 2 / R → deficit p k ≤ c)
     (s : Finset (Site d)) (j : Fin d) :
@@ -141,7 +143,8 @@ private theorem sum_coordAverage_le (hp : ∀ x, 0 ≤ p x) (hs : HasSum p 1)
       simpa [f, k, dotSite_eq_inner, EuclideanSpace.inner_single_left, sitePoint, mul_assoc] using hsum
     _ = c := by simp
 
-/-- A uniform bound on the deficit in a frequency ball controls the mass outside a cube. -/
+/-- For a probability law on the sites and `R > 0`: if one minus the real part of the characteristic function
+is at most `c` for `|k| ≤ 2/R`, then the mass outside the cube `|x|_∞ ≤ R` is at most `2dc`. -/
 theorem tail_le_of_deficit_le (hp : ∀ x, 0 ≤ p x) (hs : HasSum p 1)
     {R : ℝ} (hR : 0 < R) (hd : 0 < d) {c : ℝ} (hc : 0 ≤ c)
     (h : ∀ k : Vec d, ‖k‖ ≤ 2 / R → deficit p k ≤ c) :

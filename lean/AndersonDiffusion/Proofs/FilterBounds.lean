@@ -14,16 +14,16 @@ public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 public import Mathlib.Topology.ContinuousMap.Weierstrass
 
 /-!
-# Smooth functions of the Hamiltonian: Fourier representation, Duhamel bounds, free spectral law
+# Smooth functions of the Hamiltonian: Lemma 4.1 and the free spectral law
 
 For a test function `F` and a self-adjoint operator `A`, `F(A)` is the Bochner integral
 `(2π)⁻¹ ∫ F̂(ξ) exp(iξA) dξ`. With Duhamel's bound this gives, for every bounded `X`,
 `‖X F(A) - F(B) X‖ ≤ C_F ‖X A - B X‖`, `C_F = (2π)⁻¹ ∫ |ξ| |F̂(ξ)| dξ`. The case `X = 1` compares
-`F(H)` with `F(H₀)`; the case `A = B = H`, `X = W_k` bounds the commutator `[W_k, F(H)]`.
+`F(H)` with `F(H₀)`, and the case `A = B = H`, `X = W_k` bounds the commutator `[W_k, F(H)]`.
 
-The free operator `H₀` is the multiplication by the dispersion relation on the momentum cell. This
-is proved for polynomials by induction and extended to continuous functions by Weierstrass'
-approximation theorem.
+The free operator `H₀` is the multiplication by the dispersion relation on the momentum cell
+(Section 1.1). This is proved for polynomials by induction and extended to continuous functions by
+Weierstrass' approximation theorem.
 -/
 
 @[expose] public section
@@ -311,7 +311,7 @@ theorem filterbounds_norm_comm_filterOp_le {F : ℝ → ℂ} (hF : IsTestFunctio
     ‖comm X (filterOp F A)‖ ≤ fourierWeight F * ‖comm X A‖ :=
   filterbounds_norm_intertwine_filterOp_le hF hA hA X
 
-/-- The bound `‖F(H) - F(H₀)‖ ≤ C_F g`. -/
+/-- The bound `‖F(H) - F(H₀)‖ ≤ C_F g`, for a test function `F` and `g > 0`. -/
 theorem lemma_4_1_1_operator_proof (F : ℝ → ℂ) (hF : IsTestFunction F)
     (g : ℝ) (hg : 0 < g) (ω : Disorder d) :
     ‖filterOp F (hamiltonian g ω) - filterOp F (freeH d)‖ ≤ fourierWeight F * g := by
@@ -708,7 +708,8 @@ theorem filterbounds_norm_filterOp_le_supNorm {F : ℝ → ℂ} (hF : IsTestFunc
   norm_filterOp_le hA F le_rfl ((norm_nonneg _).trans (filterbounds_norm_le_supNorm hF 0))
     fun u _ => filterbounds_norm_le_supNorm hF u
 
-/-- The bound `|‖F(H) e₀‖² - ∫ |F(a(q))|² dq/(2π)ᵈ| ≤ 2 ‖F‖_∞ C_F g + C_F² g²`. -/
+/-- The bound `|‖F(H) e₀‖² - ∫ |F(a(q))|² dq/(2π)ᵈ| ≤ 2 ‖F‖_∞ C_F g + C_F² g²`, for a test function `F` and `g
+> 0`. -/
 theorem lemma_4_1_1_mass_proof (F : ℝ → ℂ) (hF : IsTestFunction F)
     (g : ℝ) (hg : 0 < g) (ω : Disorder d) :
     |‖filterOp F (hamiltonian g ω) (delta 0)‖ ^ 2 - ∫ q, ‖F (dispersion q)‖ ^ 2 ∂momentum d| ≤

@@ -6,9 +6,9 @@ public import AndersonDiffusion.Proofs.Spatial
 /-!
 # Tail bounds and second moments for lattice probability weights
 
-The Euclidean quantile bounds give lower and upper bounds on tail masses.
-Two bounds on the maximum-norm tails then give a lower bound on the mass
-of a closed annulus and on the Euclidean second moment.
+The quantile bound for the Euclidean distance gives lower and upper bounds for the mass of the
+tails. Two bounds for the tails in the maximum norm then give a lower bound for the mass of a closed
+annulus and for the Euclidean second moment. Theorem 1.2(2) uses this.
 -/
 
 @[expose] public section

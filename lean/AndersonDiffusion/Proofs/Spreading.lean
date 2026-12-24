@@ -3,7 +3,14 @@ module
 
 public import AndersonDiffusion.Proofs.Recurrence
 
-/-! # Near-recurrence, annular mass and the mean-square lower bound -/
+/-!
+# Theorem 1.2(2): the positive diffusive fraction and the second moment
+
+If the position law at a large time `T` were concentrated at distances much smaller than `√T`, then
+by the subadditivity of Lemma 4.4 the same would hold on a longer time interval, against the
+limit (1.9). So a fixed fraction of the mass is at distances of order `√T`, and the second moment is
+at least a constant times `T`.
+-/
 
 @[expose] public section
 
@@ -18,7 +25,7 @@ namespace Scale
 open Fields Spatial Averaged Annulus Set
 variable {g : ℝ} {F : ℝ → ℂ}
 
-/-- A fixed long-to-short ratio reduces the rescaled frequency. -/
+/-- For `r > 0` there is a positive integer `N` with `L ≤ r √N`. -/
 theorem long_ratio {L r : ℝ} (hr : 0 < r) :
     ∃ N : ℕ, 0 < (N:ℝ) ∧ L ≤ r * √N := by
   obtain ⟨N,hN⟩ := exists_nat_gt ((L/r)^2)
@@ -27,8 +34,8 @@ theorem long_ratio {L r : ℝ} (hr : 0 < r) :
   exact ⟨N, (sq_nonneg _).trans_lt hN,
     (div_le_iff₀' hr).mp ((le_abs_self _).trans h)⟩
 
-/-- At every sufficiently late time one of a bounded set of rescaled
-frequencies detects a nonzero loss. -/
+/-- For all large `T` there is a frequency with `|k| √T ≤ r` at which the characteristic function of
+the position law at the time `T` differs from one by at least `b`. -/
 theorem detects (hd : 0 < d) (hF : IsTestFunction F) (hm : 0 < avgMass d g F)
     (hc : CesaroQuantiles d g F) :
     ∃ r > 0, ∃ b > 0, ∀ᶠ T : ℝ in atTop, ∃ k : Vec d,

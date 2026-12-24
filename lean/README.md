@@ -1,29 +1,35 @@
-# Lean proofs: quantum diffusion in the Anderson model
+# Quantum Waves Spread Like Heat in Weakly Disordered Crystals, with No Time Limit: Lean 4 proofs
 
 The paper's link is on the [front page of this repository](https://github.com/david44hello/paper_anderson-quantum-diffusion-no-time-limit).
 
-We prove the dynamical estimates and the Kubo identity of the paper in Lean 4, for its infinite-volume model. The paper's limits (3.11) and (1.8) remain unformalized. We use them as explicit hypotheses, as detailed below, to derive the corresponding transport conclusions.
+This folder proves the main theorems of the paper in Lean 4: Theorem 1.1, Theorem 1.2 in all its parts, and Corollary 6.1. They are about a quantum particle in the Anderson model on `ℤᵈ`, `d ≥ 3`, with weak uniform disorder and with energies in a band next to the bottom of the free spectrum. The main result is a limit law, as the strength `λ` of the disorder tends to zero, for the position of the particle at times `T` with `Tλ² → ∞`.
 
-- **From (3.11) of Proposition 3.4(2) and the regularity of the free energy shells:** Theorem 1.1, its Laplace limit (4.4) and the conductivity bound (1.10).
-- **From (1.8) of Theorem 1.2(1):** the limit (1.9); Theorem 1.2(2); and the zero Drude weight (1.11), with (1.8) for every nonzero smooth band filter.
-- **Without any of these inputs:** the estimates in Lemmas 4.2 and 4.4, Lemma 4.1 with the free mass written as the momentum integral of `|F(a(q))|²`, Lemma 4.3 for any `C¹` function with positive imaginary part in place of `r_free`, the cyclicity of the trace per unit volume, the Kubo identity, the existence and uniqueness of the current–current spectral measure, the displacement limit of Section 7, the positivity of the averaged mass, the bound (6.1), and the steps of Sections 2, 3 and 5 listed in the guide under "Proved without any of these inputs".
-- **Given a comparison of forms:** the finite-volume steps of Lemma 3.2(1) and (3.10).
+No result of another author is assumed. The results that the paper takes from the literature are proved here too, in files of public libraries: the multiscale construction and the almost surely absolutely continuous spectrum in the band at small disorder (folders `AndersonAC/`, `QuantumEscape/` and `OAI/`) and the coarea formula (folder `DifferentialGeometry/`). Only the smoothness of the free resolvent, of `D₀` and of the energy shells near the band is not proved, because continuity is enough here. Corollary 6.1 is deduced from Bassett's Theorem III, which is proved here, and not from Theorem 1.2(2) as in the paper.
 
-Every theorem uses only Lean's three standard axioms; there are no custom axioms.
+The library consists of 119 files written for this paper, in `AndersonDiffusion`, and of 1,043 files in the other four folders. All of these but six come from public libraries. [THIRD_PARTY.md](THIRD_PARTY.md) names the sources and the changes.
 
-What is proved, and what is outside the formalization: [WHAT_TO_READ.md](WHAT_TO_READ.md).
+[WHAT_TO_READ.md](WHAT_TO_READ.md) explains the statements, the definitions and the places where a proof takes another route than the paper.
+
+`RegistryChallenge.lean` is the one file with open proofs. It states the two compared theorems, with all definitions, for an independent check with `lake comparator`.
 
 ## How to verify
 
-1. Install Lean's toolchain manager `elan`: <https://lean-lang.org/install/>.
-2. In this folder, run
+Install `elan`. It reads the Lean version from `lean-toolchain`. Then run in this folder:
 
-       bash scripts/check.sh
+```bash
+./scripts/check.sh
+```
 
-   It fetches the compiled Mathlib library, builds every proof, checks the hashes of the frozen statement files, and compares the axioms that Lean reports for each theorem with [AUDIT.md](AUDIT.md). It ends with these lines:
+Expected final lines:
 
-       Audited 54 distinct declarations across 54 mapped rows (11 unmapped).
-       PASS Published AUDIT.md matches the permitted axiom reports.
-       PASS Build, source scan and mapped declaration audit.
+```text
+Audited 82 distinct declarations across 81 mapped rows (3 unmapped).
+PASS AUDIT.md matches the permitted axiom reports.
+PASS Build, source scan and mapped declaration audit.
+```
 
-Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0; see [LICENSE](../LICENSE).
+The library has about 1,160 files with 289,000 lines, so the first build takes about 30 minutes on 24 processors.
+
+Every statement uses only Lean's three standard axioms `propext`, `Classical.choice` and `Quot.sound`. To print them for the two compared theorems, run `lake env lean PrintAxioms.lean`.
+
+Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0; see LICENSE. For the folders `AndersonAC/`, `QuantumEscape/`, `DifferentialGeometry/` and `OAI/` see `NOTICE` in the main folder.

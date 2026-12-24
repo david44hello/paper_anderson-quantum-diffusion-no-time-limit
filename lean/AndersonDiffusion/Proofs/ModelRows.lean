@@ -1,16 +1,17 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import AndersonDiffusion.Defs.Inputs
+public import AndersonDiffusion.Defs.Steps
 public import AndersonDiffusion.Defs.Model
 public import AndersonDiffusion.Proofs.Basic
 
 /-!
 # The Hamiltonian, its evolution and its resolvent
 
-The pointwise formula and the self-adjointness of the Hamiltonian, the unitary group which it
-generates, its resolvent, the velocity operator as a commutator with the position operator, and
-the change of the spectral parameter in a commutator with the resolvent.
+The facts of Section 1.1: the formula (1.1) and the self-adjointness of the Hamiltonian, the unitary
+group which it generates, its resolvent, and the velocity operator as a commutator with the position
+operator. The last theorem is the change of the spectral parameter in a commutator with the
+resolvent, which Section 7 uses.
 -/
 
 @[expose] public section
@@ -72,8 +73,8 @@ theorem velocity_commutator_proof (g : ℝ) (ω : Disorder d) (l : Fin d) (ψ χ
     Finset.sum_ite_eq, ite_eq_left (Finset.mem_univ l)]
   ring
 
-/-- The resolvent shift: `[W, G(z₀)] = B_z [W, G(z)] B_z`, `B_z = 1 + (z₀ - z) G(z₀)`, for every
-bounded operator `W`. -/
+/-- The resolvent shift, for `z₀` and `z` in the upper half-plane: `[W, G(z₀)] = B_z [W, G(z)] B_z`, `B_z = 1
++ (z₀ - z) G(z₀)`, for every bounded operator `W`. -/
 theorem resolvent_shift_proof (g : ℝ) (ω : Disorder d) (W : Op d) (z₀ z : ℂ) (hz₀ : 0 < z₀.im)
     (hz : 0 < z.im) :
     comm W (resolventOp (hamiltonian g ω) z₀) =

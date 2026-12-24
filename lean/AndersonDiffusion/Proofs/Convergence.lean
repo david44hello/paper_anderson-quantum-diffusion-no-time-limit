@@ -16,15 +16,14 @@ public import Mathlib.Topology.ContinuousMap.Weierstrass
 /-!
 # Convergence of laws, density of exponentials and time averages
 
-* `l1_levy`: random probability laws whose characteristic functions converge in mean converge
-  weakly in mean.
-* `exponentials_dense_proof`: the span of the exponentials is dense in `L¹([0,∞))`.
-* `eq_4_5_truncation_proof`: the tail of a law is controlled by its characteristic function near
-  zero.
-* `thm_1_2_1_cesaro_proof`: the Abel averages of the position law control the Cesàro averages.
-* `eq_6_1_of_bounds`: the characteristic function of the averaged position law at a deterministic
-  time is controlled by the Abel average, given the commutator bound for the filter and the Laplace
-  bound for the phase seminorm.
+* `l1_levy`: random probability laws whose characteristic functions converge in mean converge weakly
+  in mean. This is used in Step 4 of the proof of Theorem 1.1.
+* `exponentials_dense_proof`: the span of the exponentials is dense in `L¹([0,∞))`, for Step 3 of
+  that proof.
+* `eq_4_5_truncation_proof`: the bound (4.5) for the tail of a law by its characteristic function.
+* `thm_1_2_1_cesaro_proof`: the step from (1.8) to (1.9).
+* `eq_6_1_of_bounds`: the bound (6.1), with the commutator bound for the filter and the Laplace
+  bound for the phase seminorm as hypotheses.
 -/
 
 @[expose] public section
@@ -38,7 +37,7 @@ variable {d : ℕ}
 
 /-! ## Convergence of random probability laws from their characteristic functions -/
 
-/-- The averaged law which is `mu om` for `om ∈ S` and `nu` elsewhere. -/
+/-- The mean of the laws which are `mu om` for `om ∈ S` and `nu` for the other `om`. -/
 noncomputable def convergenceMix {Om : Type*} [MeasurableSpace Om] (P : Measure Om)
     (mu : Om → Measure (Vec d)) (hmeas : Measurable mu) (nu : Measure (Vec d)) (S : Set Om)
     (hS : MeasurableSet S) : Measure (Vec d) :=
@@ -404,7 +403,7 @@ theorem convergence_continuous_polynomial (g : ℝ) (p : Polynomial ℝ) (ψ : S
     simp only [h]
     exact (convergence_continuous_pow g n ψ).const_smul (a : ℂ)
 
-/-- The vector `F(H) ψ` depends continuously on the disorder in the product topology. -/
+/-- For a continuous `F` the vector `F(H) ψ` depends continuously on the disorder in the product topology. -/
 theorem convergence_continuous_filterOp (g : ℝ) {F : ℝ → ℂ} (hF : Continuous F) (ψ : State d) :
     Continuous fun ω : Disorder d => filterOp F (hamiltonian g ω) ψ := by
   refine continuous_of_uniform_approx_of_continuous fun V hV => ?_
@@ -746,7 +745,8 @@ theorem convergence_continuous_comm (g : ℝ) {F : ℝ → ℂ} (hF : Continuous
     (convergence_continuous_apply (convergence_norm_evol_le g t) (convergence_continuous_evol g t)
       ((phaseOp k).continuous.comp h1))
 
-/-- The first step: the commutator with the filter costs a term of order `|k|²`. -/
+/-- For a continuous `F`: the decrease of the characteristic function at the time `t` is at most `ψ_k(t)² +
+C²`, if `C` bounds the commutator of the phase with the filter for every disorder. -/
 theorem convergence_mass_char_le (g : ℝ) {F : ℝ → ℂ} (hF : Continuous F) (t : ℝ) (k : Vec d)
     (C : ℝ)
     (hcomm : ∀ ω : Disorder d, ‖comm (phaseOp k) (filterOp F (hamiltonian g ω))‖ ≤ C) :

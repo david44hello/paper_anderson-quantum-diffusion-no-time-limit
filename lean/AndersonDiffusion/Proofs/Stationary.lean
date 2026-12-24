@@ -12,6 +12,14 @@ public import Mathlib.Topology.ContinuousMap.Weierstrass
 public import Mathlib.Tactic.FunProp
 public import Mathlib.Tactic.NormNum
 
+/-!
+# Covariant random operators on a countable group
+
+The structure `Covariant` describes random operators that are translated, up to a phase, when the
+disorder is translated. Sums, products, limits and continuous functions of such operators are of the
+same kind, and `𝔼‖A e₀‖² = 𝔼‖A* e₀‖²`. The last identity is the shift in the proof of Lemma 4.4(1).
+-/
+
 @[expose] public section
 
 open MeasureTheory Filter Set
@@ -43,8 +51,9 @@ theorem shift_invariant {V : Type*} [MeasurableSpace V] (ν : Measure V)
   rw [he]
   exact Measure.infinitePi_map_piCongrLeft (fun _ : G => ν) e
 
-/-- Coordinatewise measurability avoids requiring measurability of fields
-in the operator norm topology. The scalar factor allows spatial phases. -/
+/-- The random operator `A` maps measurable random vectors to measurable random vectors, and it is
+covariant under the action `τ` up to the factor `χ`. With `χ = 1` this is the covariance of
+Section 1.1, and the commutator with a spatial phase has a character as its factor. -/
 structure Covariant (τ : G → Ω → Ω) (χ : G → ℂ) (A : Ω → Operator G) : Prop where
   act : ∀ (u : Ω → Space G), (∀ i, Measurable fun ω => u ω i) →
     ∀ i, Measurable fun ω => (A ω (u ω)) i
@@ -152,7 +161,7 @@ theorem aeval (ha : Covariant τ 1 A) (p : Polynomial ℂ) :
     exact (ha.pow (n + 1)).smul c
 
 
-/-- Approximate on expanding intervals. No common spectral bound is needed. -/
+/-- A continuous real function of a covariant self-adjoint random operator is covariant. -/
 theorem continuous_filter (ha : Covariant τ 1 A) (hself : ∀ ω, IsSelfAdjoint (A ω))
     {f : ℝ → ℝ} (hf : Continuous f) :
     Covariant τ 1 (fun ω => cfc (fun z : ℂ => (f z.re : ℂ)) (A ω)) := by
@@ -219,8 +228,8 @@ theorem expected_mass {μ : Measure Ω} {v : Ω → Space G}
   simp_rw [hsum]
   rw [lintegral_tsum (fun i => ((hv i).norm.pow_const 2).ennreal_ofReal.aemeasurable)]
 
-/-- Traciality for operators transforming by a phase. Tonelli applies to
-individual nonnegative matrix entries before taking the real integral. -/
+/-- `𝔼‖A e₀‖² = 𝔼‖A* e₀‖²` for a random operator that is covariant up to a factor of absolute value one, under
+a measure that the translations `τ` preserve. -/
 theorem trace_swap (ha : Covariant τ χ A) (μ : Measure Ω)
     (hτ : ∀ a, MeasurePreserving (τ a) μ μ) (hχ : ∀ a, ‖χ a‖ = 1) :
     (∫ ω, ‖A ω (point 0)‖ ^ 2 ∂μ) =

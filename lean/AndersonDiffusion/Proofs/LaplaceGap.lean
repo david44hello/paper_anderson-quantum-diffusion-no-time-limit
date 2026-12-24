@@ -4,7 +4,12 @@ module
 public import AndersonDiffusion.Proofs.PhaseGap
 public import AndersonDiffusion.Proofs.HeatProfile
 
-/-! # Normalized Laplace limit of the mean phase gap -/
+/-!
+# The Laplace average of the mean phase gap
+
+The Laplace limits (4.4) at the frequencies `0` and `ξ` give the limit of the Laplace average of
+`𝔼[Z_{u,0} - Re Z_{u,k}]`. This is the right side of (4.3) in Step 2 of the proof of Theorem 1.1.
+-/
 
 @[expose] public section
 
@@ -25,7 +30,7 @@ theorem laplace_scale {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   simp only [he, zero_mul] at h
   rw [h, smul_smul, div_eq_mul_inv]
 
-/-- The same time dilation with complex multiplication. -/
+/-- Time dilation in a normalized Laplace transform of a complex function. -/
 theorem laplace_scale_complex (f : ℝ → ℂ) (α : ℝ) {T : ℝ} (hT : 0 < T) :
     ((α / T : ℝ) : ℂ) * (∫ u in Set.Ioi (0 : ℝ), (Real.exp (-(α / T * u)) : ℂ) * f u) =
       (α : ℂ) * (∫ τ in Set.Ioi (0 : ℝ), (Real.exp (-(α * τ)) : ℂ) * f (τ * T)) := by
@@ -41,7 +46,7 @@ private theorem integrable_char (hF : IsTestFunction F) (g t : ℝ) (k : Vec d) 
     (.of_forall fun ω => ?_)
   exact (Fields.char_norm g t F k ω).trans (pow_le_pow_left₀ (norm_nonneg _) (hC t ω) 2)
 
-/-- The wave bound is uniform in time and disorder at each fixed coupling. -/
+/-- For a test function `F` and `α > 0`, `exp(-ατ) Z_{τT,k}` is integrable jointly in time and disorder. -/
 private theorem integrable_kernel (hF : IsTestFunction F) (g T : ℝ) (k : Vec d)
     {α : ℝ} (hα : 0 < α) :
     Integrable (Function.uncurry fun (τ : ℝ) ω =>
@@ -71,7 +76,8 @@ private theorem integrable_mean (hF : IsTestFunction F) (g T : ℝ) (k : Vec d)
     Complex.re_ofReal_mul, integral_const_mul, meanRe] using
     (integrable_kernel hF g T k hα).re.integral_prod_left
 
-/-- Taking the real part and averaging in disorder contracts the Laplace error. -/
+/-- The error of the Laplace transform of `𝔼 Re Z` is at most the mean error of the Laplace
+transform of `Z`. -/
 private theorem mean_error_le (hshell : ShellRegularity d e₂) (hF : IsFilter d e₂ F)
     (g T : ℝ) (k ξ : Vec d) {α : ℝ} (hα : 0 < α) :
     ‖(∫ τ in Set.Ioi (0 : ℝ), Real.exp (-(α * τ)) * meanRe g F k (τ * T)) -
@@ -103,8 +109,8 @@ private theorem gap_eq_sub (hF : IsTestFunction F) (g : ℝ) (k : Vec d) (u : �
     Fields.gap g F k u = meanRe g F (0 : Vec d) u - meanRe g F k u :=
   integral_sub (integrable_char hF g u (0 : Vec d)).re (integrable_char hF g u k).re
 
-/-- The rescaled mean phase gap converges to the mass minus the heat resolvent.
-Only the Laplace limits at zero and at the given frequency enter the proof. -/
+/-- The Laplace average of the mean phase gap at the rate `α/T n` tends to the integral of
+`|F|² ρ₀ (1 - 1/(1 + D₀|ξ|²/α))`, if the Laplace limits (4.4) hold for all frequencies. -/
 theorem tendsto_laplace_gap (hshell : ShellRegularity d e₂) (hF : IsFilter d e₂ F)
     (g T : ℕ → ℝ) (hT : Tendsto T atTop atTop)
     (hlap : ∀ (ξ : Vec d) (α : ℝ), 0 < α →

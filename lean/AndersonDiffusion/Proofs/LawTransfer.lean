@@ -8,7 +8,13 @@ public import AndersonDiffusion.Proofs.GaussianLaw
 public import AndersonDiffusion.Proofs.PacketLaw
 public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 
-/-! # From the characteristic functions of wavepackets to convergence of their laws -/
+/-!
+# From the characteristic functions to the laws, Step 4 of the proof of Theorem 1.1
+
+The masses of the wavepackets converge uniformly by Lemma 4.1(1). So the limit of the functions
+`Z_{T,k}` in mean gives the limit of the characteristic functions of the position laws, and the
+continuity theorem gives the convergence of the laws in the sense of (1.6) and in probability.
+-/
 
 @[expose] public section
 
@@ -30,7 +36,8 @@ private theorem free_mass_eq {e₂ : ℝ} {F : ℝ → ℂ}
   exact hcoarea (fun E => ‖F E‖ ^ 2) (hF.smooth.continuous.norm.pow 2)
     (hF.compact.of_isClosed_subset (isClosed_tsupport _) hs) (hs.trans hF.support)
 
-/-- The coarea formula identifies the uniform limit of the packet masses. -/
+/-- With the regularity of the energy shells, and for `g n > 0` with `g n → 0`, the masses `‖F(H) e₀‖²` of a
+filter `F` converge to `∫ |F|² ρ₀ dE`, uniformly in the disorder. -/
 theorem tendstoUniformly_mass {e₂ : ℝ} {F : ℝ → ℂ} {g : ℕ → ℝ}
     (hshell : ShellRegularity d e₂) (hF : IsFilter d e₂ F)
     (hgpos : ∀ n, 0 < g n) (hg : Tendsto g atTop (𝓝 0)) :
@@ -53,7 +60,8 @@ private theorem integrable_charZ (g t : ℝ) {F : ℝ → ℂ} (hF : IsTestFunct
     (.of_forall fun ω => ?_)
   exact (Fields.char_norm g t F k ω).trans (pow_le_pow_left₀ (norm_nonneg _) (hC t ω) 2)
 
-/-- Apply Lévy on the tail of probability laws, then use Markov's inequality. -/
+/-- If the characteristic functions of random probability laws converge in mean, then the integrals
+of every bounded continuous function converge in mean and in probability. -/
 private theorem tendsto_tests (μ : ℕ → Disorder d → Measure (Vec d)) (ν : Measure (Vec d))
     [IsProbabilityMeasure ν] (hprob : ∀ᶠ n in atTop, ∀ ω, IsProbabilityMeasure (μ n ω))
     (hmeas : ∀ n, Measurable (μ n))
@@ -88,8 +96,8 @@ private theorem tendsto_tests (μ : ℕ → Disorder d → Measure (Vec d)) (ν 
     (.of_forall fun _ => abs_nonneg _) (hi.sub (integrable_const (∫ y, f y ∂ν))).abs ε)
 
 set_option linter.unusedVariables false in
-/-- Quenched diffusion from convergence in mean of the unnormalized characteristic functions.
-The dimension, band parameter and time restrictions are retained for the preceding steps. -/
+/-- The conclusion of Theorem 1.1, if for every frequency `ξ` the function `Z_{T, gξ/√T}` converges
+in mean to `∫ |F|² ρ₀ exp(-D₀|ξ|²) dE`. -/
 theorem thm_1_1_of_charZ (hd : 3 ≤ d) (e₂ : ℝ) (he₂ : e₂ ∈ Set.Ioo (0 : ℝ) (1 / 100))
     (hshell : ShellRegularity d e₂) (F : ℝ → ℂ)
     (hF : IsFilter d e₂ F) (hF0 : F ≠ 0) (g T : ℕ → ℝ) (hgpos : ∀ n, 0 < g n)

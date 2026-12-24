@@ -1,0 +1,168 @@
+version: v0.4
+project:
+  name: >-
+    Quantum diffusion in the Anderson model at weak disorder, with no upper limit on the time
+  description: >-
+    Two compared theorems on the Anderson Hamiltonian H = H_0 + lambda V on l^2(Z^d), d >= 3, where H_0 is the
+    nearest-neighbour operator and the site potentials are independent and uniform on [-1, 1]. The particle starts in
+    the state F(H) e_0, where the filter F is a nonzero smooth function with compact support in a fixed energy band I_d
+    next to the bottom of the spectrum of H_0. (theorem_1_1) Theorem 1.1 of the paper. Let lambda_n > 0 tend to zero and
+    let T_n lambda_n^2 tend to infinity, with no upper limit on the times. Then the law of the position at the time T_n,
+    in units of sqrt(T_n)/lambda_n, converges to an explicit mixture of Gaussian laws. For every bounded continuous real
+    function the integrals converge in mean and in probability over the disorder, and there is no average over the time.
+    (theorem_1_2_corollary_6_1) Theorem 1.2 and Corollary 6.1 of the paper. There is a threshold lambda_* > 0 such that
+    for every fixed lambda in (0, lambda_*), and for the average over the disorder: (1) for every filter, the Abel and
+    the Cesaro averages of the position law over the time have diffusive quantiles, which are the limits (1.8) and
+    (1.9). (2) For every filter, the position laws at fixed times T are tight on the scale sqrt(T), and for all large T
+    a fixed positive fraction of the mass is at distances between c_1 sqrt(T) and C_1 sqrt(T), and the second moment is
+    at least a constant times T. (3) In every direction the Kubo-Greenwood conductivity at the width eta is at least c
+    lambda^(-2) on the whole band for all small eta > 0, where c > 0 depends only on d and on the band, and the
+    current-current spectral measure gives no mass to the diagonal over the band, so the Drude weight is zero there.
+    (Corollary 6.1) For a particle that starts at the origin, with no filter, the second moment is at least a constant
+    times T for all large T. No result of another author is assumed. The library consists of 119 files written for this
+    paper, in lean/AndersonDiffusion, and of 1,043 files in lean/AndersonAC, lean/QuantumEscape,
+    lean/DifferentialGeometry and lean/OAI, all but six of them from public libraries.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math-ph, math.PR, math.SP]
+  msc2020: [82B44, 81Q10, 60H25, 82C70]
+sources:
+- title: "Quantum Waves Spread Like Heat in Weakly Disordered Crystals, with No Time Limit"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25345194
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25345194
+  relationship: formalizes
+  note: >-
+    Preprint, version 4 (10.5281/zenodo.25549029). 10.5281/zenodo.25345194 is the concept DOI for all versions. The
+    numbers of the compared statements are those of version 4.
+- title: "Absolutely Continuous Spectrum for Weak-Disorder Anderson Models in Dimensions at Least Three"
+  authors: [OpenAI]
+  id: "https://github.com/openai/math"
+  type: paper
+  location: https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a
+  relationship: background
+  note: >-
+    Preprint, September 23, 2026. The paper builds on its multiscale construction and on its Theorem 1.1, the almost
+    surely absolutely continuous spectrum in the band at small disorder. Both are proved in the files of the folders
+    AndersonAC and QuantumEscape and are not hypotheses.
+- title: "What does it mean for a quantum particle to escape?"
+  authors: [Bruce A. Bassett]
+  id: "https://hexagonmath.org/2612.05921"
+  type: paper
+  location: https://hexagonmath.org/2612.05921
+  relationship: background
+  note: >-
+    Preprint, December 22, 2026. Corollary 6.1 is deduced here from its Theorem III, which is proved in the files of the
+    folder QuantumEscape and is not a hypothesis. The paper deduces the corollary from its own Theorem 1.2(2).
+- title: "Anomalous transport: a mathematical framework"
+  authors: [Hermann Schulz-Baldes, Jean Bellissard]
+  id: "arXiv:cond-mat/9706239"
+  type: paper
+  location: https://arxiv.org/abs/cond-mat/9706239
+  relationship: background
+  note: >-
+    Rev. Math. Phys. 10 (1998), 1-46. The source of the current-current spectral measure in part (3) of Theorem 1.2.
+related_formalizations:
+- id: https://github.com/bruc314/quantum-escape/tree/99604e11704ee68f455920656a2adb4712557007
+  relationship: builds-on
+  note: >-
+    Lean archive for Theorem III by Bruce A. Bassett, Apache License 2.0. The folder QuantumEscape has 140 of its files,
+    changed for every damping and for Lean 4.35.0.
+- id: https://github.com/cadamcat/anderson-ac-lean4/tree/27247591f6ccabad193e530c2babcffe4fc7fd96
+  relationship: builds-on
+  note: >-
+    Lean library by Yao Xu, Apache License 2.0. The folder AndersonAC has 852 of its files, changed for every damping
+    and for Lean 4.35.0. It proves the almost surely absolutely continuous spectrum in the band at small disorder.
+- id: https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a
+  relationship: builds-on
+  note: >-
+    Lean library, Apache License 2.0. The folder OAI has one of its files, with the operators and the probability law of
+    the Anderson model.
+- id: https://github.com/qinz1yang/differential-geometry/tree/260d78bde1734eea2c25ed8b015c254d680f481f
+  relationship: builds-on
+  note: >-
+    Lean library, version 1.0.0, Apache License 2.0. The folder DifferentialGeometry has 44 of its files, among them the
+    coarea formula, changed for Lean 4.35.0.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Quantum diffusion in the Anderson model at weak disorder, with no upper limit on the time
+  abstract: >-
+    Machine-checked proofs of the main theorems of the source paper, for the Anderson model on Z^d, d >= 3, with weak
+    uniform disorder and with energies in a band next to the bottom of the free spectrum. As the disorder strength
+    lambda tends to zero, the position of a wave packet at every time T that is large compared with lambda^(-2), in
+    units of sqrt(T)/lambda, converges in law to an explicit mixture of Gaussians, in probability over the disorder and
+    with no average over the time. For every fixed small lambda > 0 the time averages of the averaged position law have
+    diffusive quantiles, at every large time a positive fraction of the averaged packet is at distances of order
+    sqrt(T), and on the band the regularized Kubo-Greenwood conductivity stays above a constant times lambda^(-2) for
+    all small positive widths and the Drude weight is zero. For a particle that starts at the origin the averaged
+    mean-square displacement is at least a constant times T for all large T. No result of another author is assumed: the
+    multiscale construction, the almost surely absolutely continuous spectrum in the band at small disorder and the
+    coarea formula are proved in files of public libraries that are part of the package.
+status:
+  scope: >-
+    The two compared theorems state Theorem 1.1, Theorem 1.2 with (1.8) to (1.11), and Corollary 6.1 of the paper, for
+    every value of the constant epsilon_0 in (0, 1/100) that enters the band in dimension three. No result of another
+    author and no open step of the paper is assumed. Corollary 6.1 is deduced from Theorem III of Bruce A. Bassett,
+    which is proved in this package, and not from Theorem 1.2(2) as in the paper. The library also proves many of the
+    lemmas. Some of them are proved in another form. It also proves three consequences that are not compared: the remark
+    after Theorem 1.1 for all small lambda > 0 and all T >= M lambda^(-2), and, for every small fixed lambda > 0, that
+    every fixed quantile strictly between 0 and 1 of the Abel average with eta = 1/T and of the Cesaro average is of
+    order sqrt(T), and that the averaged mean-square displacement of the packet is o(T^2). Not formalized are the
+    expansion of D_0 at the bottom of the spectrum, the smoothness of r_free and D_0, of which only the continuity is
+    proved, the smoothness of the energy shells, Section 8 with the conjectures and the reflected band, Remark 1.3, the
+    tables and the figures. CLAIM_MAP.tsv lists all of this.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    The disorder strength lambda is written g and the constant epsilon_0 is written e_2. In Theorem 1.1 the strengths
+    are positive and tend to zero, they need not decrease, and the statement also says that the random integrals are
+    measurable. The lower limit in (1.10) is written as a bound for all small eta on the whole band. The constant c in
+    (1.10) depends on d and epsilon_0, which is fixed in the paper. The current-current spectral measure is defined by
+    continuous functions with compact support in place of indicator functions, and the theorem says that exactly one
+    finite measure has the property. Second moments are sums in [0, infinity]. Several proofs take another route than
+    the printed ones, and Corollary 6.1 comes from Theorem III of Bruce A. Bassett. WHAT_TO_READ.md has the details.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: AndersonDiffusion
+  statements:
+  - source: "Theorem 1.1, Section 1.1. For d >= 3, every epsilon_0 in (0, 1/100), every nonzero filter, all lambda_n > 0 with lambda_n -> 0 and all real times T_n with T_n lambda_n^2 -> infinity. For real bounded continuous functions the integrals converge in mean and in probability over the disorder."
+    lean: AndersonDiffusion.theorem_1_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.2, Section 1.1, parts (1) to (3) with (1.8) to (1.11), and Corollary 6.1, Section 6. For d >= 3 and every epsilon_0 in (0, 1/100), with one threshold lambda_* > 0, for every lambda in (0, lambda_*) and every nonzero filter. The constant in (1.10) depends only on d and epsilon_0."
+    lean: AndersonDiffusion.theorem_1_2_corollary_6_1
+    module: RegistryChallenge
+    status: proved

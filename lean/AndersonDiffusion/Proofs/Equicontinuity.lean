@@ -4,6 +4,14 @@ module
 public import AndersonDiffusion.Proofs.Quadratic
 public import Mathlib.Tactic.FieldSimp
 
+/-!
+# Lemma 4.4(3) and (4): the averaging bound and the change of the characteristic function
+
+`ψ_k` is continuous, and the subadditivity gives `ψ_k(s) ≤ (2/h) ∫₀^{2h} ψ_k(u) du` for
+`0 ≤ s ≤ h`. The Cauchy--Schwarz inequality and the shift invariance give
+`𝔼|Z_{t+s,k} - Z_{t,k}| ≤ (𝔼‖F(H)e₀‖²)^{1/2} ψ_k(s)`.
+-/
+
 @[expose] public section
 
 noncomputable section

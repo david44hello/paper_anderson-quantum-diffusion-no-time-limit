@@ -8,8 +8,8 @@ public import AndersonDiffusion.Proofs.ShortTime
 /-!
 # The characteristic function of the position law at a deterministic time
 
-The bound at the time `T` by the Abel average at the rate `1/T`, from the commutator bound for the
-energy filter and the Laplace bound for the phase seminorm.
+The bound (6.1) at the time `T` by the Abel average at the rate `1/T`. It follows from
+Lemma 4.1(2) and from the Laplace bound (4.3).
 -/
 
 @[expose] public section

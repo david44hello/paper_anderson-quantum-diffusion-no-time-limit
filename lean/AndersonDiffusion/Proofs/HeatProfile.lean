@@ -1,16 +1,17 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import AndersonDiffusion.Defs.Inputs
+public import AndersonDiffusion.Defs.Steps
 public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import Mathlib.MeasureTheory.Integral.Prod
 
 /-!
-# Deterministic heat profile and its Laplace transform
+# The heat profile and its Laplace transform
 
-The shell density and the diffusion rate are continuous on the compact closure of the
-energy band. The profile is a mixture of decreasing exponentials with nonnegative weights.
+`profile` is the function `Y_∞(τ) = ∫ |F|² ρ₀ exp(-D₀|ξ|²τ) dE` in the proof of Theorem 1.1. It is
+continuous, and its normalized Laplace transform is the integral of
+`|F|² ρ₀ / (1 + D₀|ξ|²/α)`, as in Step 1 of that proof.
 -/
 
 @[expose] public section
@@ -19,7 +20,7 @@ namespace AndersonDiffusion.HeatProfile
 
 open MeasureTheory Filter Topology
 
-/-- Energy mixture of the Fourier multipliers of the heat kernels. -/
+/-- The mixture `∫ |F|² ρ₀ exp(-D₀|ξ|²τ) dE` over the energies of the band. -/
 noncomputable def profile (d : ℕ) (e₂ : ℝ) (F : ℝ → ℂ) (ξ : Vec d) (τ : ℝ) : ℝ :=
   ∫ E in band d e₂, ‖F E‖ ^ 2 * rho0 d E * Real.exp (-(drude d E * ‖ξ‖ ^ 2 * τ))
 
@@ -39,7 +40,7 @@ private theorem integrableOn_band {f : ℝ → ℝ} (hf : ContinuousOn f (closur
 private theorem continuousOn_rho0 (hshell : ShellRegularity d e₂) :
     ContinuousOn (rho0 d) (closure (band d e₂)) := by
   obtain ⟨U, _, hU, _, hr, hρ, _⟩ := hshell
-  have hi := Complex.continuous_im.comp_continuousOn (hr.continuousOn.mono hU)
+  have hi := Complex.continuous_im.comp_continuousOn (hr.mono hU)
   refine (hi.div_const Real.pi).congr fun E hE => ?_
   change rho0 d E = (rFree d E).im / Real.pi
   rw [(hρ E (hU hE)).1, mul_div_cancel_left₀ _ Real.pi_ne_zero]
@@ -100,7 +101,7 @@ theorem profile_le_profile_zero (hshell : ShellRegularity d e₂) (hF : IsFilter
     (ξ : Vec d) {τ : ℝ} (hτ : 0 ≤ τ) : profile d e₂ F ξ τ ≤ profile d e₂ F ξ 0 :=
   antitone_profile hshell hF ξ hτ
 
-/-- At each time, the integrand one unit earlier dominates throughout a neighbourhood. -/
+/-- The profile is continuous in the time. -/
 theorem continuous_profile (hshell : ShellRegularity d e₂) (hF : IsFilter d e₂ F) (ξ : Vec d) :
     Continuous (profile d e₂ F ξ) := by
   rw [continuous_iff_continuousAt]
@@ -117,7 +118,8 @@ theorem continuous_profile (hshell : ShellRegularity d e₂) (hF : IsFilter d e�
 
 /-! ## Integration in time -/
 
-/-- The product of the time exponential and the mass density dominates the joint integrand. -/
+/-- With the regularity of the energy shells, for a filter `F` and `α > 0`: the integrand of the Laplace
+transform is integrable jointly in time and energy. -/
 private theorem integrable_kernel (hshell : ShellRegularity d e₂) (hF : IsFilter d e₂ F)
     (ξ : Vec d) {α : ℝ} (hα : 0 < α) :
     Integrable (Function.uncurry fun (τ E : ℝ) => Real.exp (-(α * τ)) *
@@ -162,7 +164,8 @@ private theorem laplace_exp (w r α : ℝ) (hr : 0 ≤ r) (hα : 0 < α) :
     Real.exp_zero, neg_div_neg_eq]
   field_simp
 
-/-- The normalized Laplace transform of the heat profile is the weighted resolvent factor. -/
+/-- With the regularity of the energy shells, for a filter `F` and `α > 0`: `α` times the Laplace transform of
+the profile at `α` is the integral of `|F|² ρ₀ / (1 + D₀|ξ|²/α)`. -/
 theorem laplace_profile (hshell : ShellRegularity d e₂) (hF : IsFilter d e₂ F)
     (ξ : Vec d) {α : ℝ} (hα : 0 < α) :
     α * (∫ τ in Set.Ioi (0 : ℝ), Real.exp (-(α * τ)) * profile d e₂ F ξ τ) =
@@ -187,8 +190,7 @@ theorem integrableOn_laplace_integrand (hshell : ShellRegularity d e₂) (hF : I
   exact (add_pos_of_pos_of_nonneg zero_lt_one
     (div_nonneg (rate_nonneg hshell ξ hE) hα.le)).ne'
 
-/-- As the Laplace parameter diverges, the resolvent factor tends to one, with the
-mass density as an integrable majorant. -/
+/-- As `α → ∞`, the integral of `|F|² ρ₀ / (1 + D₀|ξ|²/α)` tends to the integral of `|F|² ρ₀`. -/
 theorem tendsto_laplace_integral (hshell : ShellRegularity d e₂) (hF : IsFilter d e₂ F)
     (ξ : Vec d) :
     Tendsto (fun α : ℝ => ∫ E in band d e₂,

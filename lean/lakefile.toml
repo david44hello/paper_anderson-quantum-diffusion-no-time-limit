@@ -1,7 +1,7 @@
 # Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 name = "anderson_quantum_diffusion"
-version = "0.1.0"
-defaultTargets = ["AndersonDiffusion"]
+version = "0.2.0"
+defaultTargets = ["AndersonDiffusion", "RegistrySolution"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -15,3 +15,26 @@ rev = "v4.35.0"
 
 [[lean_lib]]
 name = "AndersonDiffusion"
+
+[[lean_lib]]
+name = "RegistryChallenge"
+
+[[lean_lib]]
+name = "RegistrySolution"
+
+# The other libraries hold files of other authors (Apache 2.0), changed for this package. See NOTICE and THIRD_PARTY.md.
+[[lean_lib]]
+name = "QuantumEscape"
+globs = ["QuantumEscape.+"]
+
+[[lean_lib]]
+name = "AndersonAC"
+globs = ["AndersonAC.+"]
+
+[[lean_lib]]
+name = "OAI"
+globs = ["OAI.+"]
+
+[[lean_lib]]
+name = "DifferentialGeometry"
+globs = ["DifferentialGeometry.+"]

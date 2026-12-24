@@ -5,7 +5,13 @@ public import AndersonDiffusion.Proofs.Random
 public import AndersonDiffusion.Proofs.ModelRows
 public import Mathlib.Tactic.Positivity
 
-/-! # Comparison of the commutators at two spectral parameters -/
+/-!
+# Comparison of the commutators at two spectral parameters
+
+`𝔼‖[W_k, G(z₀)]e₀‖²` is at most a constant times `𝔼‖[W_k, G(z)]e₀‖²`. This is the shift from
+`E + η r_free(E)` to `E + iη` in the proof of the bound (1.10) in Section 7. It uses the resolvent
+shift and the cyclicity of the trace per unit volume.
+-/
 
 @[expose] public section
 

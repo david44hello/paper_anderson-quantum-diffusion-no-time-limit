@@ -1,11 +1,17 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import AndersonDiffusion.Defs.Inputs
+public import AndersonDiffusion.Defs.Steps
 public import AndersonDiffusion.Proofs.Random
 public import Mathlib.MeasureTheory.Integral.Prod
 
-/-! # Integrating the uniform Green row estimate over energy -/
+/-!
+# The energy integral of the resolvent rows, in Step 1 of the proof of Theorem 1.1
+
+If the phase sums of the rows at `E + iη` converge in mean, uniformly for `E` in the support of the
+filter, then their energy integral with the weight `|F(E)|²` converges in mean. The proof is
+Fubini's theorem.
+-/
 
 @[expose] public section
 
@@ -78,8 +84,8 @@ private theorem weighted_row_integrable {μ : Measure ℝ} [SFinite μ] {W : ℝ
   exact ((hW.ofReal (𝕜 := ℂ)).comp_fst (disorder d)).mul_bdd
     (measurable_row g hη k).aestronglyMeasurable (.of_forall (norm_row_le g hη k))
 
-/-- The absolute error is integrable on the product. Fubini thus applies before using
-the row estimate, which is only required at energies of nonzero weight. -/
+/-- If the mean error of `c R(E, ·)` is at most `ε` at every energy with `W E ≠ 0`, then the mean
+error of the energy integral with the weight `W` is at most `ε ∫ W`. -/
 private theorem weighted_error_le {μ : Measure ℝ} [SFinite μ] {W L : ℝ → ℝ}
     {R : ℝ × Disorder d → ℂ} {c : ℂ} {ε : ℝ}
     (hW : Integrable W μ) (hpos : ∀ E, 0 ≤ W E)
@@ -131,7 +137,7 @@ private theorem target_integrable {e₂ : ℝ} (hshell : ShellRegularity d e₂)
       (volume.restrict (band d e₂)) := by
   obtain ⟨U, _, hsub, _, hr, hρ, hD, hDpos, _⟩ := hshell
   have hc : ContinuousOn (rho0 d) U := by
-    refine ((Complex.continuous_im.comp_continuousOn hr.continuousOn).div_const Real.pi).congr ?_
+    refine ((Complex.continuous_im.comp_continuousOn hr).div_const Real.pi).congr ?_
     intro E hE
     simp only [Function.comp_apply, (hρ E hE).1, mul_div_cancel_left₀ _ Real.pi_ne_zero]
   have hden : ContinuousOn (fun E => 1 + drude d E * ‖ξ‖ ^ 2 / α) U :=
@@ -151,8 +157,7 @@ private theorem eventually_eta_pos {g T : ℕ → ℝ}
   positivity
 
 set_option linter.unusedVariables false in
-/-- Integrability in disorder for the absolute error, independently of any row limit.
-The hypotheses are kept in the same order as for the Laplace limit. -/
+/-- For all large `n` the error of the energy integral is an integrable function of the disorder. -/
 theorem eventually_integrable_spectral_error (hd : 3 ≤ d) (e₂ : ℝ)
     (he₂ : e₂ ∈ Set.Ioo (0 : ℝ) (1 / 100)) (hshell : ShellRegularity d e₂)
     (F : ℝ → ℂ) (hF : IsFilter d e₂ F) (g T : ℕ → ℝ) (hgpos : ∀ n, 0 < g n)
@@ -166,7 +171,7 @@ theorem eventually_integrable_spectral_error (hd : 3 ≤ d) (e₂ : ℝ)
           ((‖green (hamiltonian (g n) ω) (E + η n * Complex.I) 0 x‖ ^ 2 : ℝ) : ℂ)) -
         ((∫ E in band d e₂, ‖F E‖ ^ 2 *
           (rho0 d E / (1 + drude d E * ‖ξ‖ ^ 2 / α)) : ℝ) : ℂ)‖) (disorder d) := by
-  -- The growth condition gives positive damping and the target is constant in disorder.
+  -- The height `η n` is positive for all large `n`.
   intro η k
   filter_upwards [eventually_eta_pos hT hα] with n hn
   have hi := weighted_row_integrable (weight_integrable hF) (g n) hn (k n)
@@ -175,8 +180,8 @@ theorem eventually_integrable_spectral_error (hd : 3 ≤ d) (e₂ : ℝ)
       (rho0 d E / (1 + drude d E * ‖ξ‖ ^ 2 / α)) : ℝ) : ℂ))).norm
 
 set_option linter.unusedVariables false in
-/-- The uniform physical row estimate implies convergence in expected absolute error
-after integration against the squared energy filter. -/
+/-- The mean error of the energy integral of the rows tends to zero, if the mean error of the rows
+tends to zero uniformly on the support of the filter (hypothesis `hest`). -/
 theorem tendsto_spectral_error (hd : 3 ≤ d) (e₂ : ℝ)
     (he₂ : e₂ ∈ Set.Ioo (0 : ℝ) (1 / 100)) (hshell : ShellRegularity d e₂)
     (F : ℝ → ℂ) (hF : IsFilter d e₂ F) (g T : ℕ → ℝ) (hgpos : ∀ n, 0 < g n)
@@ -199,7 +204,6 @@ theorem tendsto_spectral_error (hd : 3 ≤ d) (e₂ : ℝ)
         ((∫ E in band d e₂, ‖F E‖ ^ 2 *
           (rho0 d E / (1 + drude d E * ‖ξ‖ ^ 2 / α)) : ℝ) : ℂ)‖ ∂disorder d)
       atTop (𝓝 0) := by
-  -- The uniform estimate already incorporates the weak-disorder regime.
   intro η k
   let M := ∫ E in band d e₂, ‖F E‖ ^ 2
   have hM : 0 ≤ M := integral_nonneg fun _ => sq_nonneg _

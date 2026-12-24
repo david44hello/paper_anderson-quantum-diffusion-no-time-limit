@@ -6,10 +6,11 @@ public import AndersonDiffusion.Proofs.Random
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
 /-!
-# Normalization and cosine transforms of averaged position laws
+# Normalization and cosine transforms of the averaged position laws
 
-The conserved squared norm dominates the site series before disorder averaging.
-After normalization the constant one plays the same role in the time average.
+`avgLaw` and `cesaroLaw` have the total mass one. One minus their cosine transform is the normalized
+mean of `Re Z_{t,0} - Re Z_{t,k}` over the disorder, and for `cesaroLaw` also over the time. The
+proof of Theorem 1.2(2) uses these formulas.
 -/
 
 @[expose] public section
@@ -20,8 +21,8 @@ open MeasureTheory
 
 variable {d : ℕ} {g : ℝ} {F : ℝ → ℂ}
 
-/-- Integrate a bounded real weight against a family of site masses and normalize.
-The same majorant gives integrability of the transform and the series identity. -/
+/-- For nonnegative weights `p a x`, measurable in `a` and with integrable total mass, and a factor `|w x| ≤
+1`, the sum over the sites and the integral over `a` can be exchanged. -/
 private theorem weighted_integral {α : Type*} [MeasurableSpace α] {μ : Measure α}
     (p : α → Site d → ℝ) {m : α → ℝ}
     (hp : ∀ x, Measurable fun a => p a x) (hn : ∀ a x, 0 ≤ p a x)
@@ -95,8 +96,8 @@ private theorem charZ_re (g : ℝ) (F : ℝ → ℂ) (t : ℝ) (k : Vec d) (ω :
     rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (sq_nonneg _)]
     exact mul_le_of_le_one_left (sq_nonneg _) (norm_phase_le k x)
 
-/-- The loss in the real characteristic function is the mass times the
-cosine deficit of the normalized position law. -/
+/-- The mean of `Re Z_{t,0} - Re Z_{t,k}` is `m` times one minus the cosine transform of the
+averaged position law. -/
 theorem integral_charZ_re_sub (hF : IsTestFunction F) (hm : 0 < avgMass d g F)
     (t : ℝ) (k : Vec d) :
     (∫ ω, ((charZ g F t 0 ω).re - (charZ g F t k ω).re) ∂disorder d) =
@@ -154,8 +155,8 @@ theorem intervalIntegrable_avgLaw_deficit (hF : IsTestFunction F) (hm : 0 < avgM
   intervalIntegrable_const.sub (weighted_cesaroLaw hF hm hT (fun x => Real.cos (dotSite k x))
     (fun _ => Real.abs_cos_le_one _)).1
 
-/-- Integrating the cosine deficit in time gives the duration times the
-deficit of the Cesàro law. -/
+/-- The integral over `[0,T]` of one minus the cosine transform of `avgLaw` is `T` times the same
+expression for the Cesàro average. -/
 theorem integral_avgLaw_deficit (hF : IsTestFunction F) (hm : 0 < avgMass d g F)
     (hT : 0 < T) (k : Vec d) :
     (∫ t in (0 : ℝ)..T, (1 - ∑' x, Real.cos (dotSite k x) * avgLaw g F t x)) =

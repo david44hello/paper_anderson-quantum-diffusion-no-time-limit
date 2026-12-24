@@ -14,7 +14,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import Mathlib.MeasureTheory.Integral.Prod
 
 /-!
-# Second and fourth moments of the filtered wavepackets and the diagonal current--current mass
+# Second and fourth moments of the wavepackets, and Theorem 1.2(3), the zero Drude weight
 
 The coordinate `x_l` is replaced by its truncations `max (-n) (min n x_l)`, whose multiplication
 operators are bounded. The commutators of these operators with the Hamiltonian are hopping
@@ -22,12 +22,13 @@ operators of norm at most two, uniformly in the truncation. Differentiation alon
 gives the first two moments of `exp(-itH) φ`, and the Fourier integral of the filter transfers them
 to `φ = F(H) e₀`.
 
-The ballistic limit follows from `x_l U_t φ = U_t (x_l φ + ∫₀ᵗ U_{-s} v_l U_s φ ds)`: the averaged
-square of the time integral is a double integral of traces, and each of the traces is an integral
-of the current--current spectral measure.
+The limit that Section 7 obtains from (7.2) follows from
+`x_l U_t φ = U_t (x_l φ + ∫₀ᵗ U_{-s} v_l U_s φ ds)`: the averaged square of the time integral is a
+double integral of traces, and each of the traces is an integral of the current--current spectral
+measure.
 
-The diagonal mass vanishes because a positive ballistic limit would force a fixed fraction of the
-averaged mass to stay outside every diffusive ball.
+The diagonal mass vanishes, which is (1.11), because a positive ballistic limit would force a fixed
+fraction of the averaged mass to stay outside every diffusive ball.
 -/
 
 @[expose] public section
@@ -551,8 +552,8 @@ theorem drude_duhamel {A M V : Op d} (hA : IsSelfAdjoint A)
     rfl
   rw [e₀, map_sub, e₁, add_sub_cancel]
 
-/-- The vector `x_l ψ(x)`, `ψ = U_t φ`, differs from the time integral of the velocity by a vector
-of norm at most `sup_n ‖M_n φ‖`. -/
+/-- If the norms `‖M_n φ‖` are at most `K` for all `n`, then the vector `x_l ψ(x)`, `ψ = U_t φ`, is in `ℓ²`,
+and it differs from the time integral of the velocity by a vector of norm at most `K`. -/
 theorem drude_position (g : ℝ) (ω : Disorder d) (l : Fin d) (φ : State d) (K t : ℝ)
     (hK : ∀ n, ‖drudePos l n φ‖ ≤ K) :
     ∃ y : State d, (∀ x, y x = ((x l : ℝ) : ℂ) * evol (hamiltonian g ω) t φ x) ∧

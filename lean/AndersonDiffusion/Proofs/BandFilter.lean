@@ -5,10 +5,10 @@ public import AndersonDiffusion.Proofs.PositiveMass
 public import AndersonDiffusion.Proofs.Spreading
 
 /-!
-# Deterministic-time spreading for nonzero band filters
+# Theorem 1.2(2) for nonzero band filters
 
-The averaged mass of a nonzero band filter is positive, so the spreading theorem needs no separate
-assumption on the mass.
+The averaged mass of a nonzero band filter is positive. So the theorem of `Proofs.Spreading`, which
+has the positive mass as a hypothesis, holds for every nonzero filter in the band.
 -/
 
 @[expose] public section
@@ -20,7 +20,7 @@ open scoped ENNReal InnerProductSpace ComplexOrder
 
 variable {d : ℕ}
 
-/-- Tightness and the positive diffusive fraction at deterministic times. -/
+/-- Tightness and the positive diffusive fraction at deterministic times, from the limit (1.8). -/
 theorem thm_1_2_2_proof (hd : 3 ≤ d) (e₂ : ℝ) (he₂ : e₂ ∈ Set.Ioo (0 : ℝ) (1 / 100)) (g : ℝ)
     (F : ℝ → ℂ) (hF : IsFilter d e₂ F) (hF0 : F ≠ 0) (habel : AbelQuantiles d g F) :
     (∀ ε > 0, ∃ R₀ > 0, ∀ R ≥ R₀, ∀ᶠ T in atTop,

@@ -6,6 +6,13 @@ public import AndersonDiffusion.Defs.Laws
 public import Mathlib.Analysis.SpecialFunctions.Exponential
 public import Mathlib.Tactic.Ring
 
+/-!
+# Lemma 4.4(1): shift invariance
+
+`𝔼‖[W_k, U_s] U_t F(H) e₀‖² = ψ_k(s)²` for every time `t`. The proof uses the cyclicity of the trace
+for operators that are covariant up to a phase, since `U_t` is unitary and commutes with `F(H)`.
+-/
+
 @[expose] public section
 
 noncomputable section

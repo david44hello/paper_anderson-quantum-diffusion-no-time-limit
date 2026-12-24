@@ -13,7 +13,7 @@ public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.Positivity
 
 /-!
-# The survivor plane-wave step
+# Proposition 3.4(1): the plane-wave step on the active sites
 
 Let `Q` be a symmetric doubly stochastic matrix on a finite set `V` whose only fixed vectors are
 the constants, and let `A` be a nonempty subset of `V`. A function `h` is harmonic off `A` if

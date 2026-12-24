@@ -1,20 +1,20 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import AndersonDiffusion.Defs.Inputs
+public import AndersonDiffusion.Defs.Steps
 public import AndersonDiffusion.Proofs.Basic
 public import AndersonDiffusion.Proofs.Trace
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
 
 /-!
-# The Kubo identity and the lower bound for the conductivity
+# The Kubo identity and the bound (1.10) for the conductivity
 
 * `kubo_position`: the commutator `[X_l, G(z)] = -i G(z) v_l G(z)`, applied to `e₀`. It is the
   derivative at `s = 0` of the commutator of `G(z)` with the phase `exp(i s x_l)`.
 * `kubo_identity_proof`: `η² 𝔼 ∑ₓ |x_l|² |G(E+iη)_{x0}|² = π σ_{η,l}(E)`, by the Ward identity
   and the cyclicity of the trace per unit volume.
-* `thm_1_2_3_conductivity_proof`: the bound `σ_{η,l}(E) ≥ c g⁻²`. The limit of the resolvent rows
+* `thm_1_2_3_conductivity_proof`: the bound `σ_{η,l}(E) ≥ c g⁻²` of Theorem 1.2(3). The limit (3.11)
   at the wave vectors `0` and `g √η e_l` bounds the commutator of the phase with the resolvent from
   below, and `|exp(i k·x) - 1| ≤ |k| |x_l|` compares it with the second moment.
 -/
@@ -242,7 +242,8 @@ theorem kubo_position (hz : z.im ≠ 0) (l : Fin d) (x : Site d) :
   have hI := Complex.I_mul_I
   linear_combination (-Complex.I) * huniq + ((x l : ℂ) * ψ x) * hI
 
-/-- The second moment of the resolvent row is the norm of `G v_l G e₀`. -/
+/-- For `Im z ≠ 0` the second moment of the resolvent column at `0` in the direction `l` is the squared norm
+of `G v_l G e₀`. -/
 theorem kubo_hasSum (hz : z.im ≠ 0) (l : Fin d) :
     HasSum (fun x : Site d => (x l : ℝ) ^ 2 * ‖green (hamiltonian g ω) z x 0‖ ^ 2)
       (‖(resolventOp (hamiltonian g ω) z * velocityOp l * resolventOp (hamiltonian g ω) z)
@@ -585,8 +586,9 @@ theorem kubo_comm_eq_row (g : ℝ) (ω : Disorder d) {z : ℂ} (hz : z.im ≠ 0)
   rw [norm_mul, mul_pow, h1]
   ring
 
-/-- The phase signal: if the characteristic functions of the rows at `0` and `k` are close to `1`
-and to `q` in the mean, then the commutator with the phase is not small. -/
+/-- The phase signal: if `η` times the characteristic functions of the rows at `0` and `k` differ from `1` and
+from `q` by at most `ε` in the mean, then `η` times the mean square of the commutator with the phase is at
+least `2(1 - q) - 4ε`. -/
 theorem kubo_signal (g η : ℝ) {z : ℂ} (hz : z.im ≠ 0) (k : Vec d) (q ε : ℝ)
     (h0 : ∫ ω, ‖(η : ℂ) * kuboRow g z 0 ω - ((1 : ℝ) : ℂ)‖ ∂disorder d ≤ ε)
     (hk : ∫ ω, ‖(η : ℂ) * kuboRow g z k ω - (q : ℂ)‖ ∂disorder d ≤ ε) :
@@ -637,9 +639,9 @@ theorem thm_1_2_3_conductivity_proof (hd : 3 ≤ d) (e₂ : ℝ) (he₂ : e₂ �
     (hshell : ShellRegularity d e₂) (hrow : PhysicalRowLimit d e₂) :
     ∃ c > 0, ∃ gd > 0, ∀ g, 0 < g → g < gd → ∀ l : Fin d, ∀ᶠ η in 𝓝[>] (0 : ℝ),
       ∀ E ∈ band d e₂, c * (g ^ 2)⁻¹ ≤ conductivity g η l E := by
-  obtain ⟨U, -, hUc, -, hsmooth, him, hDc, hDpos, -⟩ := hshell
+  obtain ⟨U, -, hUc, -, hcont, him, hDc, hDpos, -⟩ := hshell
   have hJ := kubo_isCompact_band d e₂
-  have hr : ContinuousOn (rFree d) (closure (band d e₂)) := hsmooth.continuousOn.mono hUc
+  have hr : ContinuousOn (rFree d) (closure (band d e₂)) := hcont.mono hUc
   have hpos : ∀ E ∈ closure (band d e₂), 0 < (rFree d E).im := fun E hE => by
     rw [(him E (hUc hE)).1]
     exact mul_pos Real.pi_pos (him E (hUc hE)).2
@@ -675,7 +677,7 @@ theorem thm_1_2_3_conductivity_proof (hd : 3 ≤ d) (e₂ : ℝ) (he₂ : e₂ �
   have hsqrt : √(2 * η * (rFree d E).im / (2 * (rFree d E).im)) = √η := by
     congr 1
     field_simp
-  have row (ξ : Vec d) (hξ : ‖ξ‖ ≤ 1) := hlim g η E (2 * (rFree d E).im) ξ hg hgκ hη0 hηκ hE' hξ
+  have row (ξ : Vec d) (hξ : ‖ξ‖ ≤ 1) := hlim g η E (2 * (rFree d E).im) ξ hg hgκ hη0 hηκ hE hξ
     (by linarith [hp₀' E hE']) (by linarith)
   have row0 := row 0 (by simp)
   have rowl := row (EuclideanSpace.single l 1) (by simp)

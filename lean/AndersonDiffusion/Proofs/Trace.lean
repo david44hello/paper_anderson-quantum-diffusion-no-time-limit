@@ -5,6 +5,14 @@ public import AndersonDiffusion.Proofs.Translation
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import Mathlib.Tactic.Linarith
 
+/-!
+# The trace per unit volume is cyclic
+
+`𝒯(AB) = 𝒯(BA)` for bounded covariant random operators `A` and `B`. Section 7 uses this under the
+name of tracial cyclicity. The proof writes both sides as sums of matrix entries and shifts the
+disorder.
+-/
+
 @[expose] public section
 
 noncomputable section

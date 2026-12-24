@@ -10,7 +10,7 @@ public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 
 /-!
-# The Plancherel identity and the replacement of the energy filter
+# Lemma 4.2: the Plancherel identity and the replacement of the energy filter
 
 The Laplace transform of the evolution is the resolvent,
 `∫₀^∞ exp(i z t) U_t φ dt = -i G(z) φ` for `Im z > 0`. The Plancherel theorem for functions with
@@ -151,8 +151,8 @@ theorem plancherel_evol_resolvent_comm (hA : IsSelfAdjoint A) (t : ℝ) {z : ℂ
   rw [resolventOp_eq_filterOp hA hz]
   exact evol_filterOp_comm hA t _
 
-/-- The Laplace transform of the evolution:
-`∫₀^∞ exp(i(E + iη)t) U_t φ dt = -i G(E + iη) φ`. -/
+/-- The Laplace transform of the evolution, for a self-adjoint operator and `η > 0`: `∫₀^∞ exp(i(E + iη)t) U_t
+φ dt = -i G(E + iη) φ`. -/
 theorem plancherel_laplace (hA : IsSelfAdjoint A) {η : ℝ} (hη : 0 < η) (E : ℝ) (φ : State d) :
     ∫ t in Set.Ioi (0 : ℝ), Complex.exp (Complex.I * (E + η * Complex.I) * t) • evol A t φ =
       (-Complex.I) • resolventOp A (E + η * Complex.I) φ := by
@@ -210,7 +210,7 @@ theorem plancherel_laplace (hA : IsSelfAdjoint A) {η : ℝ} (hη : 0 < η) (E :
 
 /-! ## The Plancherel identity -/
 
-/-- The damped evolution, cut off at negative times. -/
+/-- The evolution with the factor `exp(-ηt)`, a damping for `η > 0`, cut off at negative times. -/
 noncomputable def plancherelSignal (A : Op d) (η : ℝ) (φ : State d) : ℝ → State d :=
   (Set.Ioi (0 : ℝ)).indicator fun t => ((Real.exp (-(η * t)) : ℝ) : ℂ) • evol A t φ
 
@@ -296,7 +296,7 @@ theorem plancherel_identity (hA : IsSelfAdjoint A) {η : ℝ} (hη : 0 < η) (φ
   push_cast
   field_simp
 
-/-- `E ↦ G(E + iη) φ` is square integrable. -/
+/-- `E ↦ G(E + iη) φ` is square integrable, for a self-adjoint operator and `η > 0`. -/
 theorem plancherel_memLp_resolvent (hA : IsSelfAdjoint A) {η : ℝ} (hη : 0 < η) (φ : State d) :
     MemLp (fun E : ℝ => resolventOp A (E + η * Complex.I) φ) 2 := by
   have h := (plancherel_memLp_fourier (plancherel_signal_integrable hA hη φ)
@@ -320,7 +320,7 @@ theorem plancherel_memLp_resolvent (hA : IsSelfAdjoint A) {η : ℝ} (hη : 0 < 
   exact (integrable_comp_mul_left_iff
     (fun E : ℝ => ‖resolventOp A (E + η * Complex.I) φ‖ ^ 2) hpi).1 h
 
-/-- `(η/π) ∫ ‖G(E + iη) φ‖² dE = ‖φ‖²`. -/
+/-- `(η/π) ∫ ‖G(E + iη) φ‖² dE = ‖φ‖²`, for a self-adjoint operator and `η > 0`. -/
 theorem plancherel_norm_sq (hA : IsSelfAdjoint A) {η : ℝ} (hη : 0 < η) (φ : State d) :
     η / Real.pi * ∫ E : ℝ, ‖resolventOp A (E + η * Complex.I) φ‖ ^ 2 = ‖φ‖ ^ 2 := by
   have h := plancherel_identity hA hη φ 1
@@ -400,8 +400,8 @@ theorem plancherel_tail (M : ℝ) :
   rw [integral_Ioi_of_hasDerivAt_of_nonneg' hd hp ht]
   simp
 
-/-- A nonnegative function bounded by `K` on `[-M, M]` and by `N (|E| - M + 1)⁻²` outside has
-integral at most `2 M K + 2 N`. -/
+/-- For `M ≥ 0`, an integrable function that is at most `K` on `[-M, M]` and at most `N (|E| - M + 1)⁻²`
+outside has integral at most `2 M K + 2 N`. -/
 theorem plancherel_integral_bound {h : ℝ → ℝ} (hi : Integrable h) {M K N : ℝ} (hM : 0 ≤ M)
     (h1 : ∀ E, |E| ≤ M → h E ≤ K) (h2 : ∀ E, M < |E| → h E ≤ N * ((|E| - M + 1) ^ 2)⁻¹) :
     ∫ E, h E ≤ 2 * M * K + 2 * N := by
@@ -549,7 +549,8 @@ theorem plancherel_tsum_mulOp (f : Site d → ℂ) (hf : ∀ x, ‖f x‖ ≤ 1)
   refine tsum_congr fun x => ?_
   rw [mulOp_apply, RCLike.inner_apply, mul_assoc, Complex.mul_conj, Complex.normSq_eq_norm_sq]
 
-/-- The square integral of the remainder `b_E` is bounded uniformly in `η`. -/
+/-- For a self-adjoint operator, a unit vector `φ` and a continuously differentiable `F` with compact support,
+the square integral of the remainder `b_E` is bounded uniformly in `η > 0`. -/
 theorem plancherel_remainder_integral {A : Op d} (hA : IsSelfAdjoint A) {F : ℝ → ℂ} {M : ℝ}
     (hM : ‖A‖ ≤ M - 1) (hFc : ContDiff ℝ 1 F) (hFs : HasCompactSupport F)
     (hF0 : ∀ E, M < |E| → F E = 0) {η : ℝ} (hη : 0 < η) (φ : State d) (hφ : ‖φ‖ = 1)
@@ -595,7 +596,8 @@ theorem plancherel_remainder_integral {A : Op d} (hA : IsSelfAdjoint A) {F : ℝ
         (le_mul_of_one_le_right hN ?_)
       rwa [← div_eq_inv_mul, one_le_div hpos]
 
-/-- `(η/π) ∫ ‖F(E) G(E + iη) φ‖² dE ≤ ‖F‖_∞² ‖φ‖²`. -/
+/-- For a self-adjoint operator, a continuous `F` with compact support, `η > 0` and `‖φ‖ = 1`: `(η/π) ∫ ‖F(E)
+G(E + iη) φ‖² dE ≤ ‖F‖_∞²`. -/
 theorem plancherel_main_integral {A : Op d} (hA : IsSelfAdjoint A) {F : ℝ → ℂ}
     (hFc : Continuous F) (hFs : HasCompactSupport F) {η : ℝ} (hη : 0 < η) (φ : State d)
     (hφ : ‖φ‖ = 1) :

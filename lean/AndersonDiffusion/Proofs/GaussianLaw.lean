@@ -1,12 +1,17 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import AndersonDiffusion.Defs.Inputs
+public import AndersonDiffusion.Defs.Steps
 public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
 public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 public import Mathlib.MeasureTheory.Integral.Prod
 
-/-! # Normalization and characteristic function of the limiting heat-kernel mixture -/
+/-!
+# The limit law of Theorem 1.1
+
+`limitLaw`, the mixture of Gaussian heat kernels with the density (1.5), is a probability measure.
+Its characteristic function is the energy average of `exp(-D₀(E)|ξ|²)` with the weight `|F|² ρ₀`.
+-/
 
 @[expose] public section
 
@@ -35,7 +40,7 @@ private theorem weight_integrable (hshell : ShellRegularity d e₂) (hF : IsFilt
     IntegrableOn (fun E => ‖F E‖ ^ 2 * rho0 d E) (band d e₂) := by
   obtain ⟨U, _, hsub, _, hr, hρ, _⟩ := hshell
   have hcont : ContinuousOn (rho0 d) U := by
-    refine ((Complex.continuous_im.comp_continuousOn hr.continuousOn).div_const Real.pi).congr ?_
+    refine ((Complex.continuous_im.comp_continuousOn hr).div_const Real.pi).congr ?_
     intro E hE
     simp only [Function.comp_apply, (hρ E hE).1, mul_div_cancel_left₀ _ Real.pi_ne_zero]
   have hc : IsCompact (closure (band d e₂)) := by
@@ -44,7 +49,8 @@ private theorem weight_integrable (hshell : ShellRegularity d e₂) (hF : IsFilt
   exact (ContinuousOn.integrableOn_compact hc
     ((hF.smooth.continuous.norm.pow 2).continuousOn.mul (hcont.mono hsub))).mono_set subset_closure
 
-/-- A nonzero filter has positive mass against the free density of states. -/
+/-- With the regularity of the energy shells a nonzero filter has positive mass against the free density of
+states. -/
 theorem mass_pos (hshell : ShellRegularity d e₂) (hF : IsFilter d e₂ F) (hF0 : F ≠ 0) :
     0 < ∫ E in band d e₂, ‖F E‖ ^ 2 * rho0 d E := by
   refine (integral_pos_iff_support_of_nonneg_ae ?_ (weight_integrable hshell hF)).2 ?_
@@ -68,7 +74,7 @@ private theorem heat_pos {D : ℝ} (hD : 0 < D) (y : Vec d) : 0 < heat D y := by
   unfold heat
   positivity
 
-/-- Fourier transform with the positive phase convention used by characteristic functions. -/
+/-- The characteristic function of the heat kernel is `exp(-D|ξ|²)`. -/
 private theorem heat_transform {D : ℝ} (hD : 0 < D) (ξ : Vec d) :
     (∫ y : Vec d, (heat D y : ℂ) * phase ξ y) = ↑(Real.exp (-(D * ‖ξ‖ ^ 2))) := by
   let b : ℝ := (4 * D)⁻¹
@@ -112,8 +118,8 @@ private theorem joint_nonneg (hshell : ShellRegularity d e₂) {E : ℝ} (hE : E
     (y : Vec d) : 0 ≤ joint d F E y :=
   mul_nonneg (mul_nonneg (sq_nonneg _) (rho_pos hshell hE).le) (heat_pos (drude_pos hshell hE) y).le
 
-/-- Integrate the absolute value first in position. The heat kernel has unit mass,
-so only the integrability of the energy weight is needed. -/
+/-- The integrand of the mixture is integrable jointly in energy and position, since the heat kernel
+has unit mass. -/
 private theorem joint_integrable (hshell : ShellRegularity d e₂) (hF : IsFilter d e₂ F) :
     Integrable (Function.uncurry (joint d F)) ((volume.restrict (band d e₂)).prod volume) := by
   have hw : Integrable (fun E => ‖F E‖ ^ 2 * rho0 d E) (volume.restrict (band d e₂)) :=
@@ -179,7 +185,7 @@ theorem charFun_limitLaw (hshell : ShellRegularity d e₂) (hF : IsFilter d e₂
   simp_rw [heq]
   rw [integral_const_mul, mixture_transform hshell hF, div_eq_mul_inv, mul_comm]
 
-/-- At frequency zero the characteristic function gives total mass one. -/
+/-- With the regularity of the energy shells the limit law of a nonzero filter is a probability measure. -/
 theorem isProbabilityMeasure_limitLaw (hshell : ShellRegularity d e₂) (hF : IsFilter d e₂ F)
     (hF0 : F ≠ 0) : IsProbabilityMeasure (limitLaw d e₂ F) := by
   have h := charFun_limitLaw hshell hF hF0 0

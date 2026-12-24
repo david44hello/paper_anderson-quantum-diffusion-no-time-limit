@@ -6,10 +6,11 @@ public import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 
 /-!
-# Recovery at a fixed time from exponential averages
+# From exponential averages to a fixed time, Step 3 of the proof of Theorem 1.1
 
-All time averages are complex scalar integrals at fixed sample points. Fubini
-transfers a bound on the expected oscillation to a bound on the averaging error.
+If all exponential averages of a bounded family of random functions tend to zero in mean, and the
+functions are equicontinuous in mean to the right of the time one, then their values at the time
+one tend to zero in mean.
 -/
 
 @[expose] public section
@@ -128,8 +129,8 @@ private lemma mean_norm_sum_le (P : Measure Ω) [IsProbabilityMeasure P]
       rw [integral_finsetSum s hi]
       simp only [integral_const_mul]
 
-/- First pass from exponentials to any fixed integrable weight with the
-stated approximations. The approximation is chosen before taking the limit. -/
+/-- If all exponential averages tend to zero in mean, so do the averages with every integrable
+weight that sums of exponentials approximate in `L¹`. -/
 private lemma tendsto_average {Y : ℕ → ℝ → Ω → ℂ} {C : ℝ}
     (hm : ∀ n, Measurable (Function.uncurry (Y n)))
     (hb : ∀ n t, 0 ≤ t → ∀ ω, ‖Y n t ω‖ ≤ C)
@@ -161,8 +162,8 @@ private lemma tendsto_average {Y : ℕ → ℝ → Ω → ℂ} {C : ℝ}
   exact (add_lt_add_of_lt_of_le ((mean_norm_sum_le P (hm n) (hb n) s c hs).trans_lt hn)
     ((le_div_iff₀ hC).mp herr)).trans_eq (add_halves ε)
 
-/- A nonnegative weight of mass one recovers the value at time one up to
-the expected oscillation on the support of the weight. -/
+/-- For a nonnegative weight of mass one, the mean of `|Y 1|` is at most the mean of the weighted
+average plus the mean oscillation on the support of the weight. -/
 private lemma recover_estimate {Y : ℝ → Ω → ℂ} {C ε : ℝ}
     (hm : Measurable (Function.uncurry Y))
     (hb : ∀ t, 0 ≤ t → ∀ ω, ‖Y t ω‖ ≤ C)
@@ -196,9 +197,10 @@ private lemma recover_estimate {Y : ℝ → Ω → ℂ} {C ε : ℝ}
       · exact mul_le_mul_of_nonneg_left (hosc t ht) (hpos t)
     _ = ε := by rw [integral_mul_const, hmass, one_mul]
 
-/-- Convergence of all positive-rate exponential averages in mean norm implies
-convergence at time one, given uniform boundedness and eventual right
-equicontinuity in mean there. Density of real exponential sums is an input. -/
+/-- On a probability space: if all exponential averages of the jointly measurable and uniformly bounded
+functions `Y n` tend to zero in mean, and the `Y n` are equicontinuous in mean to the right of the time one,
+then `Y n 1` tends to zero in mean. The hypothesis `hdense` is the density of the exponentials, which
+`exponentials_dense_proof` proves. -/
 theorem tendsto_of_laplace (P : Measure Ω) [IsProbabilityMeasure P]
     (Y : ℕ → ℝ → Ω → ℂ) {C : ℝ}
     (hdense : ∀ (φ : ℝ → ℝ), IntegrableOn φ (Set.Ioi 0) → ∀ ε : ℝ, 0 < ε →
